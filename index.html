@@ -41,6 +41,12 @@ button:hover:not(:disabled),.button:hover{background:#4b3020;transform:translate
 nav{padding:26px 0;display:flex;align-items:center;justify-content:space-between;gap:25px;position:relative;z-index:2}
 .brand{display:flex;align-items:center;gap:18px}
 .brand button{padding:7px 15px;font-size:12px}
+.brand #copper-music-toggle{width:36px;height:36px;padding:0;border-color:transparent;background:transparent;color:var(--copper);flex:none}
+.brand #copper-music-toggle:hover:not(:disabled){background:#251a13;transform:none}
+.brand #copper-music-toggle.is-muted{color:var(--muted)}
+#copper-music-toggle svg{display:block}
+#copper-music-toggle .music-slash,#copper-music-toggle.is-muted .music-waves{display:none}
+#copper-music-toggle.is-muted .music-slash{display:inline}
 .logo{display:inline-flex;align-items:center;gap:10px;font-size:24px;font-weight:500;letter-spacing:-1px}
 .logo img{height:30px;width:auto;display:block}
 .logo-reply,.copper-shine{background:linear-gradient(172deg,#f5b986 0%,#fff6ee 30%,#f8cba3 44%,#c4834f 72%,#f5b986 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(245,185,134,.35))}
@@ -171,6 +177,7 @@ tbody tr:last-child td{border-bottom:0}
   .nav-prix{display:inline-flex}
   nav{flex-wrap:wrap;row-gap:16px}
   .nav-actions .button{padding:10px 16px}
+  .brand #copper-music-toggle{width:44px;height:44px}
   .hero{min-height:740px}
   .hero-copy{padding-top:95px}
   h1{letter-spacing:-2px}
@@ -187,7 +194,7 @@ tbody tr:last-child td{border-bottom:0}
 }
 @media(max-width:520px){
   .logo{font-size:20px}
-  .brand{flex-direction:column;align-items:flex-start;gap:8px}
+  .brand{gap:6px}
   .hero-copy{padding-top:70px}
   .hero{min-height:750px}
   .hero-bottom span{max-width:210px}
@@ -219,7 +226,13 @@ tbody tr:last-child td{border-bottom:0}
     <nav aria-label="Navigation principale">
       <div class="brand">
         <a class="logo" href="#accueil"><img src="assets/beatreply-mark.png" alt="" width="52" height="30"><span>Beat<span class="logo-reply">Reply</span></span></a>
-        <button type="button" id="copper-music-toggle" aria-pressed="false">Activer le son</button>
+        <button type="button" id="copper-music-toggle" aria-pressed="true" aria-label="Couper la musique">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+            <g class="music-waves"><path d="M15.4 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M18.2 6.6a8 8 0 0 1 0 10.8"/></g>
+            <g class="music-slash"><path d="M16 9.6l5 4.8"/><path d="M21 9.6l-5 4.8"/></g>
+          </svg>
+        </button>
       </div>
       <div class="navlinks">
         <a href="#assistant">L’assistant</a>
@@ -526,7 +539,7 @@ tbody tr:last-child td{border-bottom:0}
 </footer>
 
 <script src="assets/js/copper-wave.js?v=5"></script>
-<script src="assets/js/music-toggle.js?v=5"></script>
+<script src="assets/js/music-toggle.js?v=6"></script>
 <script src="assets/js/hero-demo-chat.js?v=4"></script>
 <script src="assets/js/tone-preview.js"></script>
 <script>
@@ -538,7 +551,7 @@ tbody tr:last-child td{border-bottom:0}
   }
   if (window.BeatReplyMusicToggle) {
     window.BeatReplyMusicToggle.init({
-      src: 'assets/audio/beat.mp3',
+      src: 'assets/audio/beat.m4a',
       button: document.getElementById('copper-music-toggle'),
     });
   }
