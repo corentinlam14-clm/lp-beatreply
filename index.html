@@ -43,7 +43,8 @@ nav{padding:26px 0;display:flex;align-items:center;justify-content:space-between
 .brand button{padding:7px 15px;font-size:12px}
 .brand #copper-music-toggle{width:36px;height:36px;padding:0;border-color:transparent;background:transparent;color:var(--copper);flex:none}
 .brand #copper-music-toggle:hover:not(:disabled){background:#251a13;transform:none}
-.brand #copper-music-toggle.is-muted{color:var(--muted)}
+.brand #copper-music-toggle.is-muted,.brand #copper-music-toggle.is-blocked{color:var(--muted)}
+@media(pointer:coarse){.brand #copper-music-toggle{width:44px;height:44px}}
 #copper-music-toggle svg{display:block}
 #copper-music-toggle .music-slash,#copper-music-toggle.is-muted .music-waves{display:none}
 #copper-music-toggle.is-muted .music-slash{display:inline}
@@ -226,7 +227,7 @@ tbody tr:last-child td{border-bottom:0}
     <nav aria-label="Navigation principale">
       <div class="brand">
         <a class="logo" href="#accueil"><img src="assets/beatreply-mark.png" alt="" width="52" height="30"><span>Beat<span class="logo-reply">Reply</span></span></a>
-        <button type="button" id="copper-music-toggle" aria-pressed="true" aria-label="Couper la musique">
+        <button type="button" id="copper-music-toggle" aria-pressed="true" aria-label="Musique" title="Couper la musique">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
             <g class="music-waves"><path d="M15.4 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M18.2 6.6a8 8 0 0 1 0 10.8"/></g>
@@ -539,7 +540,7 @@ tbody tr:last-child td{border-bottom:0}
 </footer>
 
 <script src="assets/js/copper-wave.js?v=5"></script>
-<script src="assets/js/music-toggle.js?v=6"></script>
+<script src="assets/js/music-toggle.js?v=7"></script>
 <script src="assets/js/hero-demo-chat.js?v=4"></script>
 <script src="assets/js/tone-preview.js"></script>
 <script>

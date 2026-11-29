@@ -27,8 +27,8 @@
       client: 'Je voudrais négocier une exclusivité.',
       bot: 'Bien sûr. Je laisse le beatmaker reprendre la conversation pour en discuter avec toi.',
     },
-    // The assistant shares the shop link without being asked for it (Lucas's
-    // idea), as the real bot does: a buyer who wants to listen to a catalogue
+    // The assistant shares the shop link without being asked for it (the
+    // partner's idea), as the real bot does: a buyer who wants to listen to a catalogue
     // prod with no link of its own gets the shop link plus the section to look
     // in (respond.ts).
     {

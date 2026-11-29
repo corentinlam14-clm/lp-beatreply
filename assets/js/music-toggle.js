@@ -2,9 +2,10 @@
   'use strict';
 
   var STORAGE_KEY = 'beatreply-music';
-  var LABEL_ON = 'Couper la musique';
-  var LABEL_OFF = 'Remettre la musique';
-  var GESTURES = ['click', 'touchend', 'keydown'];
+  var TITLE_ON = 'Couper la musique';
+  var TITLE_OFF = 'Remettre la musique';
+  // pointerup too: a touchend that ends a scroll swipe is not a user activation.
+  var GESTURES = ['click', 'touchend', 'pointerup', 'keydown'];
   // Keys that only move focus or hold a modifier: not a real "I am here" gesture.
   var IGNORED_KEYS = ['Tab', 'Shift', 'Control', 'Alt', 'Meta', 'Escape'];
 
@@ -65,11 +66,34 @@
     // "wanted" = the visitor has not switched the music off. It is true by
     // default, even before the first gesture lets the browser play it.
     var wanted = !readOff(storage);
+    // The browser refused to play (no user activation yet): not muted, nothing
+    // stored, the icon only shows that the music is not sounding.
+    var blocked = false;
+    // True once a gesture (or the icon) is allowed to start the music.
+    var started = false;
+    var armed = false;
 
     function render() {
       button.setAttribute('aria-pressed', String(wanted));
-      button.setAttribute('aria-label', wanted ? LABEL_ON : LABEL_OFF);
+      button.setAttribute('title', wanted ? TITLE_ON : TITLE_OFF);
       button.classList.toggle('is-muted', !wanted);
+      button.classList.toggle('is-blocked', wanted && blocked);
+    }
+
+    function arm() {
+      if (armed || !wanted) return;
+      armed = true;
+      GESTURES.forEach(function (name) {
+        doc.addEventListener(name, onGesture, true);
+      });
+    }
+
+    function disarm() {
+      if (!armed) return;
+      armed = false;
+      GESTURES.forEach(function (name) {
+        doc.removeEventListener(name, onGesture, true);
+      });
     }
 
     function start() {
@@ -77,18 +101,30 @@
       try {
         result = audio.play();
       } catch (e) {
-        result = null;
-        wanted = false;
+        started = false;
+        blocked = true;
         render();
         return;
       }
-      if (result && typeof result.catch === 'function') {
-        result.catch(function () {
-          // Blocked by the browser: show the muted state, silently, and do not
-          // remember it as the visitor's choice.
-          wanted = false;
+      if (result && typeof result.then === 'function') {
+        result.then(function () {
+          // Playback is really allowed now: the gestures have done their job.
+          blocked = false;
+          disarm();
           render();
+        }, function (error) {
+          // pause() while play() is still pending (buffering) rejects with
+          // AbortError: that is our own doing, not a refusal.
+          if (error && error.name === 'AbortError') return;
+          // Refused (a scroll swipe is not a user activation): keep wanting
+          // the music, not muted, and wait for the next real gesture.
+          started = false;
+          blocked = true;
+          render();
+          if (error && error.name === 'NotAllowedError') arm();
         });
+      } else {
+        disarm();
       }
     }
 
@@ -100,53 +136,46 @@
 
     // The icon always decides for itself, including as the very first gesture.
     button.addEventListener('click', function () {
-      disarm();
-      if (wanted) {
+      if (wanted && !blocked) {
         wanted = false;
+        started = false;
+        disarm();
         stop();
         writeOff(storage, true);
         render();
+      } else if (wanted) {
+        // Shown as "not sounding": a tap on it is a gesture, try again.
+        started = true;
+        start();
       } else {
         wanted = true;
+        blocked = false;
+        started = true;
         writeOff(storage, false);
         render();
         start();
       }
     });
 
-    var armed = false;
-
-    function onFirstGesture(event) {
+    function onGesture(event) {
       if (event && event.type === 'keydown' && IGNORED_KEYS.indexOf(event.key) !== -1) {
         return;
       }
-      disarm();
       if (event && event.target && (event.target === button || (button.contains && button.contains(event.target)))) {
         return; // the icon handler decides
       }
-      if (wanted) {
+      if (wanted && !started) {
+        started = true;
         start();
       }
-    }
-
-    function disarm() {
-      if (!armed) return;
-      armed = false;
-      GESTURES.forEach(function (name) {
-        doc.removeEventListener(name, onFirstGesture, true);
-      });
     }
 
     render();
 
     // Browsers forbid sound before a gesture: the first one anywhere starts it,
-    // unless the visitor turned the music off on a previous visit.
-    if (wanted) {
-      armed = true;
-      GESTURES.forEach(function (name) {
-        doc.addEventListener(name, onFirstGesture, true);
-      });
-    }
+    // unless the visitor turned the music off on a previous visit. The
+    // listeners only go away once play() has actually been allowed.
+    arm();
 
     // No visibility handler on purpose: the music keeps playing when the
     // visitor switches tab.
