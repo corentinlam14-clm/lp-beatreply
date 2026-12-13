@@ -125,10 +125,7 @@ summary::-webkit-details-marker{display:none}
 summary:before{content:'';position:absolute;left:2px;top:calc(.8em - 5px);border:5px solid transparent;border-left:8px solid currentColor;border-right:0;transition:transform .2s}
 details[open] summary:before{transform:rotate(90deg)}
 details p{color:var(--text);max-width:750px;padding-left:22px}
-#preparation ol{max-width:750px;margin:24px 0;padding-left:22px;font-size:18px;line-height:1.6}
-#preparation ol li{margin-bottom:12px}
-#preparation p{color:var(--text);max-width:750px}
-#preparation p.note{font-size:14px;margin-top:-4px}
+.steps{list-style:none;padding:0;margin-bottom:0}
 .closing{text-align:center;padding:100px 20px;background:radial-gradient(ellipse at bottom,#6d36142b,transparent 65%)}
 .closing p{color:var(--text);margin-bottom:28px}
 footer{padding:25px 0;border-top:1px solid var(--line);color:var(--text);font-size:12px}
@@ -409,13 +406,40 @@ tbody tr:last-child td{border-bottom:0}
 
 <section class="content" id="preparation">
   <div class="wrap">
-    <div class="eyebrow">Avant de connecter ton compte</div>
-    <h2>Deux choses à préparer.</h2>
-    <ol>
-      <li>Passe ton compte Instagram en compte Pro ou Créateur.</li>
-      <li>Connecte Instagram depuis les paramètres de ton dashboard.</li>
+    <div class="eyebrow">Bien démarrer</div>
+    <h2>Ton assistant prêt<br>en six étapes.</h2>
+    <ol class="features steps">
+      <li class="feature">
+        <span class="number">01 / INSTAGRAM</span>
+        <h3>Passe en compte Créateur.</h3>
+        <p>Dans l’appli Instagram&nbsp;: Profil, les trois traits, «&nbsp;Type de compte et outils&nbsp;», puis «&nbsp;Passer à un compte professionnel&nbsp;» et «&nbsp;Créateur&nbsp;». C’est gratuit. Déjà en compte pro&nbsp;? Passe à la suite.</p>
+      </li>
+      <li class="feature">
+        <span class="number">02 / TON COMPTE</span>
+        <h3>Crée ton accès BeatReply.</h3>
+        <p>Entre ton adresse mail et recopie le code reçu&nbsp;: pas de mot de passe à retenir. Indique ensuite ton nom d’artiste et ta plateforme de vente (BeatStars, Airbit…).</p>
+      </li>
+      <li class="feature">
+        <span class="number">03 / CONNEXION</span>
+        <h3>Relie ton Instagram.</h3>
+        <p>Dans «&nbsp;Profil&nbsp;», touche «&nbsp;Connecter Instagram&nbsp;» et accepte les autorisations. Pas besoin de page Facebook.</p>
+      </li>
+      <li class="feature">
+        <span class="number">04 / CATALOGUE</span>
+        <h3>Ajoute tes prods et tes prix.</h3>
+        <p>Une par une ou toute une liste, avec le style, le BPM et la tonalité. Ajoute le prix de tes licences dans «&nbsp;Profil&nbsp;»&nbsp;: ton assistant répond avec ces infos.</p>
+      </li>
+      <li class="feature">
+        <span class="number">05 / PERSONNALITÉ</span>
+        <h3>Règle sa façon de parler.</h3>
+        <p>Choisis un style et un ton, puis ajoute tes consignes. Un aperçu te montre comment ton assistant répond.</p>
+      </li>
+      <li class="feature">
+        <span class="number">06 / ACTIVATION</span>
+        <h3>Teste, puis laisse tourner.</h3>
+        <p>Active l’assistant et demande à un pote de t’écrire comme s’il cherchait une prod. Tu peux le mettre en pause à tout moment.</p>
+      </li>
     </ol>
-    <p class="note">Pas besoin de page Facebook&nbsp;: la connexion se fait directement avec Instagram.</p>
   </div>
 </section>
 
