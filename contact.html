@@ -36,12 +36,13 @@ nav{padding:26px 0;display:flex;align-items:center;justify-content:space-between
 .nav-actions{display:flex;gap:10px;align-items:center}
 main{flex:1;padding:70px 0 110px}
 .contact{display:grid;grid-template-columns:1fr 1.15fr;gap:90px;align-items:start}
-h1{font-size:clamp(40px,5.4vw,68px);line-height:1.06;letter-spacing:-2.6px;font-weight:500;margin:0 0 26px;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,68px);line-height:1.06;letter-spacing:-.035em;font-weight:500;margin:0 0 26px;text-wrap:balance}
 h1 em{font-style:normal;color:var(--copper)}
+p{text-wrap:pretty}
 .lead{color:var(--text);font-size:18px;max-width:440px;margin:0 0 28px}
 .aside{color:var(--text);font-size:14px;max-width:440px}
 .aside a{color:var(--copper);text-decoration:underline;text-underline-offset:3px}
-form{padding:32px;border:1px solid #59402b;background:linear-gradient(130deg,#23190fcc,#11100ecc);border-radius:20px;display:grid;gap:20px}
+form{padding:32px;border:1px solid #59402b;background:linear-gradient(130deg,#23190f,#11100e);border-radius:20px;display:grid;gap:20px}
 label{display:block;font-size:14px;color:var(--text);margin-bottom:8px}
 input,textarea,select{width:100%;background:#191612;color:#fff;border:1px solid #403429;padding:13px 15px;border-radius:10px;font-size:15px;transition:border-color .2s}
 select{color-scheme:dark;cursor:pointer;appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f5b986' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
@@ -62,7 +63,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="tr
 .status.err{background:#2a1512;border:1px solid #7a3d32;color:#f6c3b6}
 .status a{text-decoration:underline}
 footer{padding:25px 0;border-top:1px solid var(--line);color:var(--text);font-size:12px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer nav{padding:0;gap:16px;display:flex}
 footer nav a{display:inline-block;padding-block:4px}
 footer nav a:hover{color:var(--copper)}
@@ -70,6 +71,10 @@ footer nav a:hover{color:var(--copper)}
   .contact{grid-template-columns:1fr;gap:40px}
 }
 @media(max-width:800px){
+  .wave-layer{opacity:.55}
+  footer nav a,footer .wrap>a{display:inline-block;padding-block:12px}
+  /* Under 16px, iOS zooms into the field when it gets focus. */
+  input,textarea,select{font-size:16px}
   .wrap{width:calc(100% - 40px)}
   .topbar{padding:0 20px}
   .navlinks{display:none}
@@ -77,11 +82,13 @@ footer nav a:hover{color:var(--copper)}
 }
 @media(max-width:520px){
   .logo{font-size:20px}
-  h1{letter-spacing:-1.6px}
   .lead{font-size:16px}
   form{padding:22px}
   footer .wrap{display:block}
-  footer nav{margin-top:10px}
+  footer nav{margin-top:10px;flex-wrap:wrap;justify-content:flex-start;gap:0 22px}
+}
+@media(max-width:350px){
+  .nav-actions .button{padding-inline:16px}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important}
@@ -110,9 +117,9 @@ footer nav a:hover{color:var(--copper)}
 <main id="main-content">
   <div class="wrap contact">
     <div>
-      <h1>Une question ?<br><em>Écris-nous.</em></h1>
-      <p class="lead">Sur l’assistant, les prix, la connexion à Instagram ou ton compte : laisse ton message, on te répond par mail.</p>
-      <p class="aside">Tu préfères ta boîte mail ? Écris directement à <a href="mailto:beatreply@gmail.com">beatreply@gmail.com</a>.</p>
+      <h1>Une question&nbsp;?<br><em>Écris-nous.</em></h1>
+      <p class="lead">Sur l’assistant, les prix, la connexion à Instagram ou ton compte&nbsp;: laisse ton message, on te répond par mail.</p>
+      <p class="aside">Tu préfères ta boîte mail&nbsp;? Écris directement à <a href="mailto:beatreply@gmail.com">beatreply@gmail.com</a>.</p>
     </div>
 
     <form id="contact-form" novalidate>
@@ -129,7 +136,7 @@ footer nav a:hover{color:var(--copper)}
         <!-- The value is the tag put in front of the e-mail subject, so Gmail
              filters (and a future auto-draft automation) can sort by topic. -->
         <select id="contact-topic" name="topic" required>
-          <option value="">Choisis le sujet de ton message</option>
+          <option value="">Choisis un sujet</option>
           <option value="Fonctionnement">Comment marche BeatReply</option>
           <option value="Prix">Prix et abonnement</option>
           <option value="Connexion Instagram">Connexion Instagram</option>

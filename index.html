@@ -63,17 +63,20 @@ nav{padding:26px 0;display:flex;align-items:center;justify-content:space-between
 .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0b0a09aa,transparent 70%);z-index:-1;pointer-events:none}
 .hero-copy{padding:105px 0 175px;max-width:900px}
 .eyebrow{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--copper)}
-h1{font-size:clamp(46px,6.6vw,86px);line-height:1.06;letter-spacing:-4px;font-weight:500;margin:27px 0}
+h1{font-size:clamp(46px,6.6vw,86px);line-height:1.06;letter-spacing:-.035em;font-weight:500;margin:27px 0}
 h1 em{font-style:normal;color:var(--copper)}
+p,.sub{text-wrap:pretty}
 .lead{color:var(--text);font-size:18px;max-width:520px;margin:28px 0 32px}
 .actions{display:flex;gap:13px;flex-wrap:wrap}
 .hero-bottom{position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:flex-end;align-items:center;gap:15px;color:var(--text);font-size:12px}
 .strip{border-block:1px solid var(--line);padding:24px 0}
 .strip .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--text);font-size:14px}
-.strip span:before{content:'✦';color:var(--copper);margin-right:12px}
+.strip span{position:relative;padding-left:24px}
+.strip span:before{content:'✦';color:var(--copper);position:absolute;left:0}
 section.content{padding:100px 0;border-bottom:1px solid var(--line)}
-h2{font-size:clamp(30px,4vw,49px);line-height:1.15;letter-spacing:-1.7px;font-weight:500;margin:17px 0 25px}
+h2{font-size:clamp(30px,4vw,49px);line-height:1.15;letter-spacing:-.03em;font-weight:500;margin:17px 0 25px;text-wrap:balance}
 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:50px;margin-bottom:45px}
+.section-heading>div{flex:none}
 .section-heading p{max-width:380px;color:var(--text);margin:0 0 25px}
 .demo{display:grid;grid-template-columns:300px 1fr;border:1px solid #4c3727;border-radius:20px;overflow:hidden;background:#11100e;box-shadow:0 0 90px #b16a2410}
 .demo-left{border-right:1px solid var(--line);padding:27px}
@@ -86,7 +89,8 @@ h2{font-size:clamp(30px,4vw,49px);line-height:1.15;letter-spacing:-1.7px;font-we
 .chat-header strong{font-size:16px}
 .status{font-size:12px;color:var(--text);display:block}
 .chat-header button{padding:9px 15px;font-size:13px}
-.messages{padding:30px;display:flex;flex-direction:column;gap:21px;min-height:220px}
+.demo-chat{display:flex;flex-direction:column}
+.messages{flex:1;padding:30px;display:flex;flex-direction:column;gap:21px;min-height:220px}
 .bubble{background:#26211c;border:1px solid #352c23;padding:15px 20px;border-radius:15px 15px 15px 3px;max-width:85%;font-size:15px;white-space:pre-line}
 .bubble.out{align-self:flex-end;background:#38261a;border-color:#6c482d;border-radius:15px 15px 3px 15px}
 .bubble small{display:block;color:#e7b486;font-size:12px;margin-bottom:7px}
@@ -104,7 +108,7 @@ h2{font-size:clamp(30px,4vw,49px);line-height:1.15;letter-spacing:-1.7px;font-we
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;margin-top:60px}
 .feature{border-top:1px solid #67452e;padding-top:24px}
 .number{color:var(--copper);font-size:13px}
-h3{font-size:22px;letter-spacing:-.4px;font-weight:500;margin:18px 0 12px}
+h3{font-size:22px;line-height:1.35;letter-spacing:-.4px;font-weight:500;margin:18px 0 12px;text-wrap:balance}
 .feature p{color:var(--text);margin:0;font-size:16px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
 .split p{color:var(--text)}
@@ -116,8 +120,11 @@ h3{font-size:22px;letter-spacing:-.4px;font-weight:500;margin:18px 0 12px}
 .preview{padding:18px;border-left:2px solid var(--copper);background:#110f0c;margin-top:15px;min-height:135px}
 .preview p{font-size:15px;color:var(--text);margin:6px 0}
 details{border-bottom:1px solid var(--line);padding:23px 0}
-summary{cursor:pointer;font-size:18px}
-details p{color:var(--text);max-width:750px}
+summary{cursor:pointer;font-size:18px;list-style:none;position:relative;padding-left:22px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'';position:absolute;left:2px;top:calc(.8em - 5px);border:5px solid transparent;border-left:8px solid currentColor;border-right:0;transition:transform .2s}
+details[open] summary:before{transform:rotate(90deg)}
+details p{color:var(--text);max-width:750px;padding-left:22px}
 #preparation ol{max-width:750px;margin:24px 0;padding-left:22px;font-size:18px;line-height:1.6}
 #preparation ol li{margin-bottom:12px}
 #preparation p{color:var(--text);max-width:750px}
@@ -125,7 +132,7 @@ details p{color:var(--text);max-width:750px}
 .closing{text-align:center;padding:100px 20px;background:radial-gradient(ellipse at bottom,#6d36142b,transparent 65%)}
 .closing p{color:var(--text);margin-bottom:28px}
 footer{padding:25px 0;border-top:1px solid var(--line);color:var(--text);font-size:12px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer nav{padding:0;gap:16px;display:flex}
 footer nav a{display:inline-block;padding-block:4px}
 footer nav a:hover{color:var(--copper)}
@@ -151,7 +158,7 @@ h2 em{font-style:normal;color:var(--copper)}
 .note{font-size:12px;color:var(--text);margin:20px 0 0}
 .under{text-align:center;color:var(--text);font-size:13px;margin:26px 0 0}
 .compare{margin-top:90px}
-.compare h3{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-1.2px;font-weight:500;margin:17px 0 25px}
+.compare h3{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.03em;font-weight:500;margin:17px 0 25px}
 .table-shell{overflow-x:auto;border:1px solid #4c3727;border-radius:18px;background:#11100e}
 table{border-collapse:collapse;width:100%;min-width:700px;text-align:left;font-size:14px}
 th,td{padding:18px 22px;border-bottom:1px solid var(--line)}
@@ -171,7 +178,27 @@ tbody tr:last-child td{border-bottom:0}
 @media(max-width:520px){
   .card{padding:24px}
 }
+/* Phones: each feature on its own line, the three plans side by side under it,
+   with the plan names staying at the top of the screen. */
+@media(max-width:780px){
+  .table-shell{overflow:visible}
+  table{display:block;min-width:0}
+  thead,tbody{display:block}
+  thead{position:sticky;top:0;z-index:1}
+  tr{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+  tbody tr:last-child{border-bottom:0}
+  thead tr{background:#17130f;border-radius:18px 18px 0 0}
+  thead th:first-child{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+  thead th{background:none;padding:14px 6px;border:0}
+  td{padding:4px 6px 16px;border:0;font-size:13px;line-height:1.4}
+  td:first-child{grid-column:1/-1;padding:16px 18px 10px;font-size:14px;line-height:1.5}
+  .sub{max-width:none}
+}
 @media(max-width:800px){
+  .wave-layer{opacity:.55}
+  footer nav a,footer .wrap>a{display:inline-block;padding-block:12px}
+  /* Under 16px, iOS zooms into the field when it gets focus. */
+  .composer input{font-size:16px}
   .wrap{width:calc(100% - 40px)}
   .topbar{padding:0 20px}
   .navlinks,.nav-demo{display:none}
@@ -181,7 +208,6 @@ tbody tr:last-child td{border-bottom:0}
   .brand #copper-music-toggle{width:44px;height:44px}
   .hero{min-height:740px}
   .hero-copy{padding-top:95px}
-  h1{letter-spacing:-2px}
   .section-heading{display:block}
   .demo{grid-template-columns:1fr}
   .demo-left{border-right:0;border-bottom:1px solid var(--line);padding:20px;display:flex;gap:6px;flex-wrap:wrap}
@@ -193,23 +219,30 @@ tbody tr:last-child td{border-bottom:0}
   .section-heading p{max-width:100%}
   section.content{padding:70px 0}
 }
+@media(max-width:700px){
+  .features{grid-template-columns:1fr}
+  .strip .wrap{display:grid;gap:12px}
+}
 @media(max-width:520px){
   .logo{font-size:20px}
   .brand{gap:6px}
   .hero-copy{padding-top:70px}
   .hero{min-height:750px}
-  .hero-bottom span{max-width:210px}
+  .hero-bottom span{max-width:210px;text-align:right}
   .lead{font-size:16px}
-  .features{grid-template-columns:1fr}
   .bubble{max-width:95%}
   .messages{padding:20px}
   .composer{padding:15px}
   .chat-header{padding:20px}
-  .strip .wrap{display:grid;gap:12px}
   .settings{padding:22px}
   footer .wrap{display:block}
-  footer nav{margin-top:10px}
+  footer nav{margin-top:10px;flex-wrap:wrap;justify-content:flex-start;gap:0 22px}
   .closing{padding:70px 20px}
+}
+@media(max-width:350px){
+  h2{font-size:27px}
+  .lead{font-size:15px}
+  .badge{top:-13px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -253,7 +286,7 @@ tbody tr:last-child td{border-bottom:0}
   <div class="wrap">
     <div class="hero-copy">
       <div class="eyebrow">L’assistant IA du beatmaker</div>
-      <h1>Tu crées.<br>Tu postes.<br><em class="copper-shine">BeatReply prend le relais.</em></h1>
+      <h1>Tu crées.<br>Tu postes.<br><em class="copper-shine">BeatReply prend le&nbsp;relais.</em></h1>
       <p class="lead">Tes DM Instagram méritent une réponse.<br><span class="copper-shine">Ton talent mérite du temps.</span> Laisse ton assistant accueillir tes prospects et les guider vers tes prods.</p>
       <div class="actions">
         <a class="button primary" href="#demo">Essayer la démonstration</a>
@@ -262,7 +295,7 @@ tbody tr:last-child td{border-bottom:0}
     </div>
   </div>
   <div class="hero-bottom wrap">
-    <span>Clique sur le fond. Fais résonner ton univers.</span>
+    <span>Clique sur le fond. Fais&nbsp;résonner&nbsp;ton&nbsp;univers.</span>
   </div>
 </header>
 
@@ -307,7 +340,7 @@ tbody tr:last-child td{border-bottom:0}
         <button type="button" class="scenario" data-scenario="2" aria-pressed="false">Une exclusivité</button>
         <p class="small">Démonstration interactive.<br>Aucun message envoyé sur Instagram.</p>
       </div>
-      <div>
+      <div class="demo-chat">
         <div class="chat-header">
           <div>
             <strong>@alex.west</strong>
@@ -317,7 +350,7 @@ tbody tr:last-child td{border-bottom:0}
         </div>
         <div class="messages" id="hero-demo-messages" aria-live="polite"></div>
         <form class="composer" id="hero-demo-composer">
-          <input id="hero-demo-input" aria-label="Message de démonstration" placeholder="Reprends la main pour répondre" disabled>
+          <input id="hero-demo-input" aria-label="Message de démonstration" placeholder="Prends la main" disabled>
           <button type="submit" id="hero-demo-send" disabled>Envoyer</button>
         </form>
         <div class="control-note" id="hero-demo-control">La prise en main suspend l’assistant uniquement dans cet échange.</div>
@@ -355,7 +388,7 @@ tbody tr:last-child td{border-bottom:0}
     <div>
       <div class="eyebrow">Ta personnalité compte</div>
       <h2>Un assistant.<br><em class="copper-shine">Ta façon de parler.</em></h2>
-      <p>Naturel, professionnel ou familier : choisis une voix qui te ressemble, puis ajuste tes consignes.</p>
+      <p>Naturel, professionnel ou familier&nbsp;: choisis une voix qui te ressemble, puis ajuste tes consignes.</p>
       <p>Teste les trois styles pour comparer une réponse à la même question.</p>
     </div>
     <div class="settings">
@@ -365,7 +398,7 @@ tbody tr:last-child td{border-bottom:0}
         <button type="button" data-tone="Professionnel" aria-pressed="false">Professionnel</button>
         <button type="button" data-tone="Familier" aria-pressed="false">Familier</button>
       </div>
-      <span class="small">« Combien pour une WAV ? »</span>
+      <span class="small">«&nbsp;Combien pour une WAV&nbsp;?&nbsp;»</span>
       <div class="preview" aria-live="polite">
         <span class="mini-label">Aperçu de réponse</span>
         <p id="tone-preview">La licence WAV est à 70&nbsp;€. Tu veux le lien de ma boutique pour écouter les prods&nbsp;?</p>
@@ -382,7 +415,7 @@ tbody tr:last-child td{border-bottom:0}
       <li>Passe ton compte Instagram en compte Pro ou Créateur.</li>
       <li>Connecte Instagram depuis les paramètres de ton dashboard.</li>
     </ol>
-    <p class="note">Pas besoin de page Facebook : la connexion se fait directement avec Instagram.</p>
+    <p class="note">Pas besoin de page Facebook&nbsp;: la connexion se fait directement avec Instagram.</p>
   </div>
 </section>
 
@@ -404,8 +437,8 @@ tbody tr:last-child td{border-bottom:0}
         <ul class="list">
           <li>5 discussions au total pendant l’essai</li>
           <li>Assistant IA de la formule Standard</li>
-          <li>Statistique « conversations gérées »</li>
-          <li>Statistique « temps gagné »</li>
+          <li>Statistique «&nbsp;conversations gérées&nbsp;»</li>
+          <li>Statistique «&nbsp;temps gagné&nbsp;»</li>
         </ul>
         <p class="note">L’essai prend fin au bout de 14 jours.</p>
       </article>
@@ -422,8 +455,8 @@ tbody tr:last-child td{border-bottom:0}
           <li>Assistant IA qui répond à tes DM</li>
           <li>Conversations illimitées</li>
           <li>2 relances automatiques par mois</li>
-          <li>Statistique « conversations gérées »</li>
-          <li>Statistique « temps gagné »</li>
+          <li>Statistique «&nbsp;conversations gérées&nbsp;»</li>
+          <li>Statistique «&nbsp;temps gagné&nbsp;»</li>
         </ul>
         <p class="note">Les relances non utilisées s’ajoutent au mois suivant.</p>
       </article>
@@ -461,27 +494,27 @@ tbody tr:last-child td{border-bottom:0}
       <div class="eyebrow">À chaque besoin, sa formule</div>
       <h3>Les différences, en un coup d’œil.</h3>
       <div class="table-shell" tabindex="0" role="region" aria-label="Tableau comparatif des formules">
-        <table>
-          <thead>
-            <tr><th scope="col">Fonctionnalités</th><th scope="col">Essai gratuit</th><th scope="col">Standard</th><th scope="col" class="hl">Premium</th></tr>
+        <table role="table">
+          <thead role="rowgroup">
+            <tr role="row"><th role="columnheader" scope="col">Fonctionnalités</th><th role="columnheader" scope="col">Essai gratuit</th><th role="columnheader" scope="col">Standard</th><th role="columnheader" scope="col" class="hl">Premium</th></tr>
           </thead>
-          <tbody>
-            <tr><td>Prix</td><td>Gratuit</td><td>19,99 €/mois</td><td>29,99 €/mois</td></tr>
-            <tr><td>Durée</td><td>14 jours</td><td>Mensuel</td><td>Mensuel</td></tr>
-            <tr><td>Conversations gérées par l’assistant</td><td>5 au total</td><td>Illimitées</td><td>Illimitées</td></tr>
-            <tr><td>Assistant IA<span class="sub">Niveau d’accompagnement dans tes échanges.</span></td><td>Standard</td><td>Standard</td><td class="yes">Plus poussé</td></tr>
-            <tr><td>Prospection et échanges</td><td>Standard</td><td>Standard</td><td class="yes">Plus approfondis</td></tr>
-            <tr><td>Compréhension des demandes</td><td>Standard</td><td>Standard</td><td class="yes">Plus précise</td></tr>
-            <tr><td>Reel ou post partagé par l’acheteur<span class="sub">Quand un acheteur t’envoie un de tes reels pour demander la prod.</span></td><td>Repère le style (hashtags)</td><td>Repère le style (hashtags)</td><td class="yes">Reconnaît la prod exacte</td></tr>
-            <tr><td>Relances automatiques<span class="sub">Les relances non utilisées s’ajoutent au mois suivant.</span></td><td>À préciser</td><td>2 par mois</td><td>15 par mois</td></tr>
-            <tr><td>Conversations gérées<span class="sub">Suivi des échanges pris en charge, par semaine ou par mois.</span></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>Temps gagné<span class="sub">Messages traités et estimation des heures économisées.</span></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>Suivi des ventes conclues<span class="sub">Conversations qui ont abouti à une vente confirmée.</span></td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-            <tr><td>Suivi des acheteurs qui t’attendent<span class="sub">Vue d’ensemble, dans tes statistiques, des négociations en cours et des acheteurs prêts à payer.</span></td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-            <tr><td>Prods et styles les plus demandés<span class="sub">Pour savoir quelles prods mettre en avant.</span></td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-            <tr><td>Demandes récurrentes<span class="sub">Type beat, ambiances, BPM, beat sur mesure, mix, collaboration.</span></td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-            <tr><td>Bilan des relances<span class="sub">Conversations réactivées après une relance.</span></td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-            <tr><td>Alerte artiste à 10 000 abonnés ou plus</td><td class="no">—</td><td class="no">—</td><td><span class="soon">Envisagé</span></td></tr>
+          <tbody role="rowgroup">
+            <tr role="row"><td role="cell">Prix</td><td role="cell">Gratuit</td><td role="cell">19,99 €/mois</td><td role="cell">29,99 €/mois</td></tr>
+            <tr role="row"><td role="cell">Durée</td><td role="cell">14 jours</td><td role="cell">Mensuel</td><td role="cell">Mensuel</td></tr>
+            <tr role="row"><td role="cell">Conversations gérées par l’assistant</td><td role="cell">5 au total</td><td role="cell">Illimitées</td><td role="cell">Illimitées</td></tr>
+            <tr role="row"><td role="cell">Assistant IA<span class="sub">Niveau d’accompagnement dans tes échanges.</span></td><td role="cell">Standard</td><td role="cell">Standard</td><td role="cell" class="yes">Plus poussé</td></tr>
+            <tr role="row"><td role="cell">Prospection et échanges</td><td role="cell">Standard</td><td role="cell">Standard</td><td role="cell" class="yes">Plus approfondis</td></tr>
+            <tr role="row"><td role="cell">Compréhension des demandes</td><td role="cell">Standard</td><td role="cell">Standard</td><td role="cell" class="yes">Plus précise</td></tr>
+            <tr role="row"><td role="cell">Reel ou post partagé par l’acheteur<span class="sub">Quand un acheteur t’envoie un de tes reels pour demander la prod.</span></td><td role="cell">Repère le style (hashtags)</td><td role="cell">Repère le style (hashtags)</td><td role="cell" class="yes">Reconnaît la prod exacte</td></tr>
+            <tr role="row"><td role="cell">Relances automatiques<span class="sub">Les relances non utilisées s’ajoutent au mois suivant.</span></td><td role="cell">À préciser</td><td role="cell">2 par mois</td><td role="cell">15 par mois</td></tr>
+            <tr role="row"><td role="cell">Conversations gérées<span class="sub">Suivi des échanges pris en charge, par semaine ou par mois.</span></td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Temps gagné<span class="sub">Messages traités et estimation des heures économisées.</span></td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Suivi des ventes conclues<span class="sub">Conversations qui ont abouti à une vente confirmée.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Suivi des acheteurs qui t’attendent<span class="sub">Vue d’ensemble, dans tes statistiques, des négociations en cours et des acheteurs prêts à payer.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Prods et styles les plus demandés<span class="sub">Pour savoir quelles prods mettre en avant.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Demandes récurrentes<span class="sub">Type beat, ambiances, BPM, beat sur mesure, mix, collaboration.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Bilan des relances<span class="sub">Conversations réactivées après une relance.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Alerte artiste à 10 000 abonnés ou plus</td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell"><span class="soon">Envisagé</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -495,23 +528,23 @@ tbody tr:last-child td{border-bottom:0}
     <div class="eyebrow">Tout simplement</div>
     <h2>Avant de lui passer le relais.</h2>
     <details>
-      <summary>BeatReply vend mes prods directement ?</summary>
+      <summary>BeatReply vend mes prods directement&nbsp;?</summary>
       <p>BeatReply accompagne les échanges, présente tes tarifs et dirige les artistes vers ton catalogue. L’achat et le paiement se font sur ta plateforme de vente.</p>
     </details>
     <details>
-      <summary>Est-ce que je peux répondre moi-même ?</summary>
-      <p>Oui. Le bouton « Prendre la main » suspend l’assistant dans la conversation concernée. Tu peux reprendre l’échange, puis réactiver l’assistant.</p>
+      <summary>Est-ce que je peux répondre moi-même&nbsp;?</summary>
+      <p>Oui. Le bouton «&nbsp;Prendre la main&nbsp;» suspend l’assistant dans la conversation concernée. Tu peux reprendre l’échange, puis réactiver l’assistant.</p>
     </details>
     <details>
-      <summary>Est-ce que cette page est connectée à Instagram ?</summary>
-      <p>Cette page est une démonstration de l’expérience BeatReply. Les conversations et réglages présentés ici sont simulés ; aucun compte Instagram n’est connecté.</p>
+      <summary>Est-ce que cette page est connectée à Instagram&nbsp;?</summary>
+      <p>Cette page est une démonstration de l’expérience BeatReply. Les conversations et réglages présentés ici sont simulés&nbsp;; aucun compte Instagram n’est connecté.</p>
     </details>
     <details>
-      <summary>Mes conversations sont-elles lues par l’équipe BeatReply ?</summary>
+      <summary>Mes conversations sont-elles lues par l’équipe BeatReply&nbsp;?</summary>
       <p>Non. Tes conversations ne sont pas consultées. Un accès n’a lieu que pour résoudre un problème technique que tu signales, avec ton accord. Tes messages servent uniquement à faire fonctionner ton assistant (réponses et résumé de la conversation), jamais à autre chose.</p>
     </details>
     <details>
-      <summary>Le fond animé utilise mon micro ?</summary>
+      <summary>Le fond animé utilise mon micro&nbsp;?</summary>
       <p>Non. Le micro n’est jamais utilisé. Le mouvement réagit à tes clics. Si tu actives le son en haut de page, un morceau de démonstration se lance. Aucun son n’est enregistré.</p>
     </details>
   </div>
@@ -519,7 +552,7 @@ tbody tr:last-child td{border-bottom:0}
 
 <section class="closing">
   <div class="eyebrow">L’assistant IA du beatmaker</div>
-  <h2>Reviens à ta musique.<br>Le reste commence par un DM.</h2>
+  <h2>Reviens à ta musique.<br>Le reste commence par un&nbsp;DM.</h2>
   <p>Découvre comment BeatReply peut prendre le relais, gratuitement.</p>
   <a class="button primary" href="https://app.beatreply.com/login">Rejoins la bêta</a>
 </section>
@@ -541,7 +574,7 @@ tbody tr:last-child td{border-bottom:0}
 
 <script src="assets/js/copper-wave.js?v=5"></script>
 <script src="assets/js/music-toggle.js?v=7"></script>
-<script src="assets/js/hero-demo-chat.js?v=4"></script>
+<script src="assets/js/hero-demo-chat.js?v=5"></script>
 <script src="assets/js/tone-preview.js"></script>
 <script>
   if (window.BeatReplyCopperWave) {

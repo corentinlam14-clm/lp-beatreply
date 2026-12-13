@@ -153,7 +153,7 @@
       statusEl.textContent = manual ? 'Tu gères cet échange' : 'L’assistant répond';
       input.disabled = !manual;
       sendButton.disabled = !manual;
-      input.placeholder = manual ? 'Écris un message test…' : 'Reprends la main pour répondre';
+      input.placeholder = manual ? 'Écris un message test…' : 'Prends la main';
     }
 
     function selectIn(buttons, selected) {
