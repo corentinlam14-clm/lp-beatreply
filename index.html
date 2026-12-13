@@ -4,21 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BeatReply — L’assistant IA du beatmaker</title>
-<meta name="description" content="Tu crées. Tu postes. BeatReply prend le relais sur tes DM Instagram : il répond, qualifie et oriente tes clients vers ton catalogue, 24h/7j.">
+<meta name="description" content="Tu crées. Tu postes. BeatReply prend le relais sur tes DM Instagram : il répond, qualifie et oriente tes clients vers ton catalogue, 24h/24, 7j/7.">
 <meta name="keywords" content="automatisation DM beats, IA producteur musique, vente beats automatique, chatbot beatmaker, automatisation studio, IA musicale">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0a09'/%3E%3Ctext x='7' y='45' font-size='52' fill='%23f5b986'%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="BeatReply — L’assistant IA du beatmaker">
-<meta property="og:description" content="Tu crées. Tu postes. BeatReply prend le relais sur tes DM Instagram : il répond, qualifie et oriente tes clients vers ton catalogue, 24h/7j.">
+<meta property="og:description" content="Tu crées. Tu postes. BeatReply prend le relais sur tes DM Instagram : il répond, qualifie et oriente tes clients vers ton catalogue, 24h/24, 7j/7.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="BeatReply — L’assistant IA du beatmaker">
-<meta name="twitter:description" content="Tu crées. Tu postes. BeatReply prend le relais sur tes DM Instagram : il répond, qualifie et oriente tes clients vers ton catalogue, 24h/7j.">
+<meta name="twitter:description" content="Tu crées. Tu postes. BeatReply prend le relais sur tes DM Instagram : il répond, qualifie et oriente tes clients vers ton catalogue, 24h/24, 7j/7.">
 
 <style>
 :root{--bg:#0b0a09;--text:#f6eee7;--muted:#b9ada2;--copper:#f5b986;--line:#302720;--panel:rgba(15,13,11,.8);--panel-line:#4c3727}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:30px}
 html{background:var(--bg)}
 body{margin:0;background:transparent;color:var(--text);font:16px/1.6 Arial,sans-serif}
@@ -162,7 +163,7 @@ h2 em{font-style:normal;color:var(--copper)}
 .divider{height:1px;background:var(--line);margin:26px 0 20px}
 .include{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--text);margin-bottom:14px}
 .list{padding:0;margin:0;list-style:none;display:grid;gap:12px;font-size:14px}
-.list li{padding-left:24px;position:relative}
+.list li{padding-left:24px;position:relative;text-wrap:pretty}
 .list li:before{content:'✓';position:absolute;left:0;color:var(--copper)}
 .soon{font-size:10px;white-space:nowrap;border:1px solid #75604f;color:#e7bc99;border-radius:5px;padding:2px 6px;margin-left:4px}
 .note{font-size:12px;color:var(--text);margin:20px 0 0}
@@ -333,7 +334,7 @@ tbody tr:last-child td{border-bottom:0}
         <div class="eyebrow">Moins de messages en attente</div>
         <h2>La conversation avance.<br><em class="copper-shine">Même quand tu dors.</em></h2>
       </div>
-      <p>Choisis une demande pour découvrir comment ton assistant peut répondre. Puis reprends la main pour essayer toi-même.</p>
+      <p>Choisis une demande pour découvrir comment ton assistant peut répondre. Puis écris toi-même pour voir l’assistant te laisser la place.</p>
     </div>
     <div class="demo-shop panel">
       <div class="mini-label" id="hero-demo-shop-label">Ta boutique dans cette démo</div>
@@ -362,14 +363,14 @@ tbody tr:last-child td{border-bottom:0}
             <strong>@alex.west</strong>
             <span class="status" id="hero-demo-status">L’assistant répond</span>
           </div>
-          <button type="button" id="hero-demo-take">Prendre la main</button>
+          <button type="button" id="hero-demo-take" hidden>Réactiver le bot</button>
         </div>
         <div class="messages" id="hero-demo-messages" aria-live="polite"></div>
         <form class="composer" id="hero-demo-composer">
-          <input id="hero-demo-input" aria-label="Message de démonstration" placeholder="Prends la main" disabled>
-          <button type="submit" id="hero-demo-send" disabled>Envoyer</button>
+          <input id="hero-demo-input" aria-label="Message de démonstration" placeholder="Réponds toi-même…">
+          <button type="submit" id="hero-demo-send">Envoyer</button>
         </form>
-        <div class="control-note" id="hero-demo-control">La prise en main suspend l’assistant uniquement dans cet échange.</div>
+        <div class="control-note" id="hero-demo-control">Dès que tu réponds, l’assistant s’arrête dans cette conversation, et seulement celle-là.</div>
       </div>
     </div>
   </div>
@@ -395,7 +396,7 @@ tbody tr:last-child td{border-bottom:0}
       <article class="feature">
         <span class="number">03 / GARDER LE CONTRÔLE</span>
         <h3>Tu as le dernier mot.</h3>
-        <p>Reprends une discussion pour un échange personnel, une négociation ou une demande particulière.</p>
+        <p>Pour une négociation ou un acheteur prêt à payer, l’assistant s’arrête et te prévient. Tu peux aussi répondre toi-même à tout moment.</p>
       </article>
     </div>
   </div>
@@ -440,7 +441,7 @@ tbody tr:last-child td{border-bottom:0}
       <li class="feature">
         <span class="number">02 / TON COMPTE</span>
         <h3>Crée ton accès BeatReply.</h3>
-        <p>Entre ton adresse mail et recopie le code reçu&nbsp;: pas de mot de passe à retenir. Indique ensuite ton nom d’artiste et ta plateforme de vente (BeatStars, Airbit…).</p>
+        <p>Pendant la bêta, l’accès se fait sur invitation. Entre ton adresse mail et recopie le code reçu&nbsp;: pas de mot de passe à retenir. Indique ensuite ton nom d’artiste et ta plateforme de vente (BeatStars, Airbit…).</p>
       </li>
       <li class="feature">
         <span class="number">03 / CONNEXION</span>
@@ -471,7 +472,7 @@ tbody tr:last-child td{border-bottom:0}
     <div class="panel">
     <div class="eyebrow">Les prix</div>
     <h2>Moins de DM à gérer.<br><em class="copper-shine">Plus de temps pour créer.</em></h2>
-    <p class="lead">Commence par l’essai gratuit, puis choisis la formule qui suit ton rythme. Pas de limite sur le nombre de conversations que l’assistant gère.</p>
+    <p class="lead">BeatReply est en bêta privée&nbsp;: l’accès est gratuit, sur invitation. L’essai et les deux formules ci-dessous arriveront à l’ouverture.</p>
     </div>
 
     <div class="plans" id="offres">
@@ -485,11 +486,9 @@ tbody tr:last-child td{border-bottom:0}
         <div class="include">Pour faire tes premiers pas</div>
         <ul class="list">
           <li>5 discussions au total pendant l’essai</li>
-          <li>Assistant IA de la formule Standard</li>
-          <li>Statistique «&nbsp;conversations gérées&nbsp;»</li>
-          <li>Statistique «&nbsp;temps gagné&nbsp;»</li>
+          <li>Toutes les fonctions de la formule Standard, sauf les relances</li>
         </ul>
-        <p class="note">L’essai prend fin au bout de 14 jours.</p>
+        <p class="note">L’essai commencera à l’ouverture. D’ici là, la bêta est gratuite, sur invitation.</p>
       </article>
 
       <article class="card">
@@ -503,40 +502,42 @@ tbody tr:last-child td{border-bottom:0}
         <ul class="list">
           <li>Assistant IA qui répond à tes DM</li>
           <li>Conversations illimitées</li>
-          <li>2 relances automatiques par mois</li>
-          <li>Statistique «&nbsp;conversations gérées&nbsp;»</li>
-          <li>Statistique «&nbsp;temps gagné&nbsp;»</li>
+          <li>Tes réponses, écrites ou vocales, depuis BeatReply</li>
+          <li>Résumé de chaque conversation</li>
+          <li>Alertes par mail&nbsp;: négociation, acheteur prêt à payer</li>
+          <li>Carnet d’adresses</li>
+          <li>Collaborations&nbsp;: tes loops à envoyer, avec rappel</li>
+          <li>Statistiques&nbsp;: conversations gérées, collaborations, temps gagné</li>
+          <li>2 relances automatiques par mois <span class="soon">Bientôt</span></li>
         </ul>
-        <p class="note">Les relances non utilisées s’ajoutent au mois suivant.</p>
+        <p class="note">Les relances ne sont pas encore actives. Une fois lancées, celles non utilisées s’ajouteront au mois suivant.</p>
       </article>
 
       <article class="card featured">
         <span class="badge">Le plus complet</span>
         <span class="plan-tag">Aller plus loin</span>
         <h3>Premium</h3>
-        <p class="desc">Un assistant plus poussé pour prospecter, échanger en profondeur et comprendre précisément chaque demande.</p>
+        <p class="desc">Un assistant qui s’adapte à chaque acheteur, et des statistiques pour savoir ce qui plaît.</p>
         <div class="price">29,99 € <small>/ mois</small></div>
         <button type="button" disabled>Bientôt disponible</button>
         <div class="divider"></div>
         <div class="include">Tout Standard, et plus encore</div>
         <ul class="list">
           <li>Tout ce qui est inclus en Standard</li>
-          <li>Prospection plus poussée</li>
-          <li>Échanges plus approfondis</li>
-          <li>Compréhension plus précise des demandes</li>
+          <li>Cale ses réponses sur la façon d’écrire de l’acheteur</li>
           <li>Reconnaît la prod exacte d’un reel que l’acheteur te partage</li>
-          <li>15 relances automatiques par mois</li>
+          <li>Alerte quand un artiste à 10 000 abonnés ou plus t’écrit</li>
           <li>Suivi des ventes conclues</li>
           <li>Suivi des acheteurs qui t’attendent</li>
           <li>Prods et styles les plus demandés</li>
           <li>Analyse des demandes récurrentes</li>
-          <li>Bilan des relances</li>
-          <li>Alerte quand un artiste à 10 000 abonnés ou plus t’écrit <span class="soon">Envisagé</span></li>
+          <li>Artistes et comptes à potentiel qui t’écrivent</li>
+          <li>15 relances automatiques par mois, avec leur bilan <span class="soon">Bientôt</span></li>
         </ul>
-        <p class="note">Les relances non utilisées s’ajoutent au mois suivant. L’alerte artiste est envisagée, pas encore incluse.</p>
+        <p class="note">Les relances ne sont pas encore actives. Une fois lancées, celles non utilisées s’ajouteront au mois suivant.</p>
       </article>
     </div>
-    <p class="under panel slim">Standard et Premium ouvriront après l’essai. Les prix sont mensuels, sans engagement annoncé à ce stade.</p>
+    <p class="under panel slim">Les formules ouvriront après la bêta. Les prix sont mensuels et peuvent encore évoluer d’ici là.</p>
 
 
     <div class="compare" id="comparatif">
@@ -553,23 +554,27 @@ tbody tr:last-child td{border-bottom:0}
             <tr role="row"><td role="cell">Prix</td><td role="cell">Gratuit</td><td role="cell">19,99 €/mois</td><td role="cell">29,99 €/mois</td></tr>
             <tr role="row"><td role="cell">Durée</td><td role="cell">14 jours</td><td role="cell">Mensuel</td><td role="cell">Mensuel</td></tr>
             <tr role="row"><td role="cell">Conversations gérées par l’assistant</td><td role="cell">5 au total</td><td role="cell">Illimitées</td><td role="cell">Illimitées</td></tr>
-            <tr role="row"><td role="cell">Assistant IA<span class="sub">Niveau d’accompagnement dans tes échanges.</span></td><td role="cell">Standard</td><td role="cell">Standard</td><td role="cell" class="yes">Plus poussé</td></tr>
-            <tr role="row"><td role="cell">Prospection et échanges</td><td role="cell">Standard</td><td role="cell">Standard</td><td role="cell" class="yes">Plus approfondis</td></tr>
-            <tr role="row"><td role="cell">Compréhension des demandes</td><td role="cell">Standard</td><td role="cell">Standard</td><td role="cell" class="yes">Plus précise</td></tr>
+            <tr role="row"><td role="cell">Réponses écrites ou vocales<span class="sub">Tu réponds toi-même depuis BeatReply, quand tu veux.</span></td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Résumé de chaque conversation<span class="sub">Où en est l’échange, sans tout relire.</span></td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Alertes par mail<span class="sub">Négociation, acheteur prêt à payer, pièce jointe reçue.</span></td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Carnet d’adresses<span class="sub">Tes contacts, avec leur mail quand ils le donnent.</span></td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Collaborations<span class="sub">Les échanges avec d’autres beatmakers, tes loops à envoyer et un rappel.</span></td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Réponses calées sur l’acheteur<span class="sub">Plus courtes s’il écrit court, avec sa façon de saluer.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
             <tr role="row"><td role="cell">Reel ou post partagé par l’acheteur<span class="sub">Quand un acheteur t’envoie un de tes reels pour demander la prod.</span></td><td role="cell">Repère le style (hashtags)</td><td role="cell">Repère le style (hashtags)</td><td role="cell" class="yes">Reconnaît la prod exacte</td></tr>
-            <tr role="row"><td role="cell">Relances automatiques<span class="sub">Les relances non utilisées s’ajoutent au mois suivant.</span></td><td role="cell">À préciser</td><td role="cell">2 par mois</td><td role="cell">15 par mois</td></tr>
-            <tr role="row"><td role="cell">Conversations gérées<span class="sub">Suivi des échanges pris en charge, par semaine ou par mois.</span></td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td></tr>
-            <tr role="row"><td role="cell">Temps gagné<span class="sub">Messages traités et estimation des heures économisées.</span></td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td></tr>
-            <tr role="row"><td role="cell">Suivi des ventes conclues<span class="sub">Conversations qui ont abouti à une vente confirmée.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Relances automatiques <span class="soon">Bientôt</span><span class="sub">Pas encore actives. Les non utilisées s’ajouteront au mois suivant.</span></td><td role="cell">À préciser</td><td role="cell">2 par mois</td><td role="cell">15 par mois</td></tr>
+            <tr role="row"><td role="cell">Conversations gérées<span class="sub">Le nombre d’échanges où l’assistant a répondu, sur la période choisie.</span></td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Temps gagné<span class="sub">Estimation&nbsp;: 3 minutes par réponse de l’assistant.</span></td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Suivi des ventes conclues<span class="sub">Les conversations que tu marques «&nbsp;Vente conclue&nbsp;».</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
             <tr role="row"><td role="cell">Suivi des acheteurs qui t’attendent<span class="sub">Vue d’ensemble, dans tes statistiques, des négociations en cours et des acheteurs prêts à payer.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
             <tr role="row"><td role="cell">Prods et styles les plus demandés<span class="sub">Pour savoir quelles prods mettre en avant.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
-            <tr role="row"><td role="cell">Demandes récurrentes<span class="sub">Type beat, ambiances, BPM, beat sur mesure, mix, collaboration.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
-            <tr role="row"><td role="cell">Bilan des relances<span class="sub">Conversations réactivées après une relance.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
-            <tr role="row"><td role="cell">Alerte artiste à 10 000 abonnés ou plus</td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell"><span class="soon">Envisagé</span></td></tr>
+            <tr role="row"><td role="cell">Demandes récurrentes<span class="sub">Tarif, exclusivité, écoute, beat sur mesure, mix, ambiances, artistes de référence.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Artistes et comptes à potentiel<span class="sub">Qui demande tes prods, et leur nombre d’abonnés.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
+            <tr role="row"><td role="cell">Bilan des relances <span class="soon">Bientôt</span><span class="sub">Conversations réactivées après une relance.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell">Prévu</td></tr>
+            <tr role="row"><td role="cell">Alerte artiste à 10 000 abonnés ou plus<span class="sub">Par mail, dès qu’il t’écrit.</span></td><td role="cell" class="no">—</td><td role="cell" class="no">—</td><td role="cell" class="yes">✓</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note panel slim">Le temps gagné est une estimation. Une vente compte comme conclue seulement une fois confirmée.</p>
+      <p class="note panel slim">Le temps gagné est une estimation. Une vente compte seulement quand tu la confirmes.</p>
     </div>
   </div>
 </section>
@@ -586,7 +591,7 @@ tbody tr:last-child td{border-bottom:0}
     </details>
     <details>
       <summary>Est-ce que je peux répondre <span style="white-space:nowrap">moi-même&nbsp;?</span></summary>
-      <p>Oui. Le bouton «&nbsp;Prendre la main&nbsp;» suspend l’assistant dans la conversation concernée. Tu peux reprendre l’échange, puis réactiver l’assistant.</p>
+      <p>Oui, à tout moment. Réponds depuis BeatReply ou depuis Instagram&nbsp;: l’assistant s’arrête dans cette conversation et continue dans les autres. Le bouton «&nbsp;Réactiver le bot&nbsp;» lui rend la main.</p>
     </details>
     <details>
       <summary>Est-ce que cette page est connectée à Instagram&nbsp;?</summary>
@@ -594,11 +599,11 @@ tbody tr:last-child td{border-bottom:0}
     </details>
     <details>
       <summary>Mes conversations sont-elles lues par l’équipe BeatReply&nbsp;?</summary>
-      <p>Non. Tes conversations ne sont pas consultées. Un accès n’a lieu que pour résoudre un problème technique que tu signales, avec ton accord. Tes messages servent uniquement à faire fonctionner ton assistant (réponses et résumé de la conversation), jamais à autre chose.</p>
+      <p>Non. Tes conversations ne sont pas consultées. Un accès n’a lieu que pour résoudre un problème technique que tu signales, avec ton accord. Tes messages servent uniquement à faire fonctionner ton assistant (réponses, résumés, alertes et statistiques), jamais à autre chose.</p>
     </details>
     <details>
       <summary>Le fond animé utilise mon micro&nbsp;?</summary>
-      <p>Non. Le micro n’est jamais utilisé. Le mouvement réagit à tes clics. Si tu actives le son en haut de page, un morceau de démonstration se lance. Aucun son n’est enregistré.</p>
+      <p>Non. Le micro n’est jamais utilisé. Le mouvement réagit à tes clics. Un morceau de démonstration se lance à ton premier clic. Tu peux le couper avec l’icône de son en haut de page. Aucun son n’est enregistré.</p>
     </details>
   </div>
 </section>
@@ -627,7 +632,7 @@ tbody tr:last-child td{border-bottom:0}
 
 <script src="assets/js/copper-wave.js?v=5"></script>
 <script src="assets/js/music-toggle.js?v=7"></script>
-<script src="assets/js/hero-demo-chat.js?v=5"></script>
+<script src="assets/js/hero-demo-chat.js?v=6"></script>
 <script src="assets/js/tone-preview.js"></script>
 <script>
   if (window.BeatReplyCopperWave) {

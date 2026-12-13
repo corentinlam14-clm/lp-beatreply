@@ -94,6 +94,9 @@
     return { client: scenario.client, bot: bot, premium: Boolean(scenario.premium) };
   }
 
+  var NOTE_AUTO = 'Dès que tu réponds, l’assistant s’arrête dans cette conversation, et seulement celle-là.';
+  var NOTE_MANUAL = 'L’assistant s’est arrêté ici. «\u00a0Réactiver le bot\u00a0» lui rend la main. Rien n’est envoyé sur Instagram.';
+
   function createBubble(doc, text, outgoing, label) {
     var bubble = doc.createElement('div');
     bubble.className = 'bubble' + (outgoing ? ' out' : '');
@@ -129,7 +132,6 @@
     var statusEl = doc.getElementById('hero-demo-status');
     var takeButton = doc.getElementById('hero-demo-take');
     var input = doc.getElementById('hero-demo-input');
-    var sendButton = doc.getElementById('hero-demo-send');
     var controlNote = doc.getElementById('hero-demo-control');
     var composer = doc.getElementById('hero-demo-composer');
     var shopNote = doc.getElementById('hero-demo-shop-note');
@@ -148,12 +150,11 @@
       messagesEl.appendChild(createBubble(doc, scenario.bot, true, label));
     }
 
+    // As in the app: there is no button to take over. Answering is what stops
+    // the assistant in that conversation; a button then gives it back.
     function updateControls() {
-      takeButton.textContent = manual ? 'Réactiver l’assistant' : 'Prendre la main';
+      takeButton.hidden = !manual;
       statusEl.textContent = manual ? 'Tu gères cet échange' : 'L’assistant répond';
-      input.disabled = !manual;
-      sendButton.disabled = !manual;
-      input.placeholder = manual ? 'Écris un message test…' : 'Prends la main';
     }
 
     function selectIn(buttons, selected) {
@@ -168,7 +169,10 @@
       scenarioButtons[i].addEventListener('click', function (event) {
         current = Number(event.currentTarget.getAttribute('data-scenario'));
         selectIn(scenarioButtons, event.currentTarget);
+        manual = false;
+        controlNote.textContent = NOTE_AUTO;
         renderMessages();
+        updateControls();
       });
     }
 
@@ -179,26 +183,30 @@
         if (shopNote) {
           shopNote.textContent = SHOPS[shop].note;
         }
+        manual = false;
+        controlNote.textContent = NOTE_AUTO;
         renderMessages();
+        updateControls();
       });
     }
 
     takeButton.addEventListener('click', function () {
-      manual = !manual;
+      manual = false;
+      controlNote.textContent = NOTE_AUTO;
       updateControls();
-      if (manual) {
-        input.focus();
-      }
+      input.focus();
     });
 
     composer.addEventListener('submit', function (event) {
       event.preventDefault();
-      if (!manual || !input.value.trim()) {
+      if (!input.value.trim()) {
         return;
       }
       messagesEl.appendChild(createBubble(doc, input.value.trim(), true, 'Toi · Démonstration'));
       input.value = '';
-      controlNote.textContent = 'Message ajouté à cet aperçu. Aucun envoi sur Instagram.';
+      manual = true;
+      controlNote.textContent = NOTE_MANUAL;
+      updateControls();
     });
 
     renderMessages();
