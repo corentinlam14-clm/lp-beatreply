@@ -6,9 +6,9 @@
   // pricing as the hero demo, just rephrased per tone. The real bot never
   // says "catalogue" to a buyer: it offers the shop link.
   var TONES = {
+    Familier: 'Yes, c’est 70 € la WAV ! Je t’envoie le lien de ma boutique ?',
     Naturel: 'La licence WAV est à 70 €. Tu veux le lien de ma boutique pour écouter les prods ?',
     Professionnel: 'Bonjour, la licence WAV est proposée à 70 €. Souhaitez-vous le lien de ma boutique pour écouter les prods ?',
-    Familier: 'Yes, c’est 70 € la WAV ! Je t’envoie le lien de ma boutique ?',
   };
 
   function getTonePreview(tone) {
