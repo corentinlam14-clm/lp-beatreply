@@ -51,8 +51,8 @@ nav{padding:26px 0;display:flex;align-items:center;justify-content:space-between
 #copper-music-toggle.is-muted .music-slash{display:inline}
 .logo{display:inline-flex;align-items:center;gap:10px;font-size:24px;font-weight:500;letter-spacing:-1px}
 .logo img{height:30px;width:auto;display:block}
-.logo-reply,.copper-shine{background:linear-gradient(172deg,#f5b986 0%,#fff6ee 30%,#f8cba3 44%,#c4834f 72%,#f5b986 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(245,185,134,.35))}
-.copper-shine{background-image:linear-gradient(180deg,#f5b986 0%,#fff6ee 30%,#f8cba3 44%,#c4834f 72%,#f5b986 100%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.logo-reply{background:linear-gradient(172deg,#f5b986 0%,#fff6ee 30%,#f8cba3 44%,#c4834f 72%,#f5b986 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(245,185,134,.35))}
+.copper-shine{color:var(--copper)}
 .navlinks{display:flex;gap:28px;font-size:14px;color:var(--text)}
 .navlinks a:hover{color:var(--copper)}
 .nav-actions{display:flex;gap:10px;align-items:center}
@@ -73,8 +73,8 @@ p,.sub{text-wrap:pretty}
 .hero-bottom{position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:flex-end;align-items:center;gap:15px;color:var(--text);font-size:12px}
 .strip{border-block:1px solid var(--line);padding:24px 0;background:var(--panel)}
 .strip .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--text);font-size:14px}
-.strip span{position:relative;padding-left:24px}
-.strip span:before{content:'✦';color:var(--copper);position:absolute;left:0}
+.strip span{position:relative;padding-left:16px}
+.strip span:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--copper);position:absolute;left:0;top:50%;transform:translateY(-50%)}
 section.content{padding:100px 0;border-bottom:1px solid var(--line)}
 h2{font-size:clamp(30px,4vw,49px);line-height:1.15;letter-spacing:-.03em;font-weight:500;margin:17px 0 25px;text-wrap:balance}
 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:50px;margin-bottom:20px;padding:30px}
@@ -139,6 +139,7 @@ details p{color:var(--text);max-width:750px;padding-left:22px;margin-bottom:0}
 footer{padding:25px 0;background:var(--panel);border-top:1px solid var(--line);color:var(--text);font-size:12px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer nav{padding:0;gap:16px;display:flex}
+.footer-brand{display:inline-flex;align-items:center;gap:7px}
 footer nav a{display:inline-block;padding-block:4px}
 footer nav a:hover{color:var(--copper)}
 /* Text never sits straight on the wave: a see-through dark card carries it. */
@@ -384,17 +385,14 @@ tbody tr:last-child td{border-bottom:0}
     </div>
     <div class="features">
       <article class="feature">
-        <span class="number">01 / ACCUEILLIR</span>
         <h3>Chaque DM a sa place.</h3>
         <p>Ton assistant répond aux premières questions et aide les artistes à préciser ce qu’ils recherchent.</p>
       </article>
       <article class="feature">
-        <span class="number">02 / ORIENTER</span>
         <h3>Le bon chemin vers tes prods.</h3>
         <p>Il présente tes tarifs et partage ton catalogue. L’achat se fait sur ta plateforme de vente.</p>
       </article>
       <article class="feature">
-        <span class="number">03 / GARDER LE CONTRÔLE</span>
         <h3>Tu as le dernier mot.</h3>
         <p>Pour une négociation ou un acheteur prêt à payer, l’assistant s’arrête et te prévient. Tu peux aussi répondre toi-même à tout moment.</p>
       </article>
@@ -434,32 +432,32 @@ tbody tr:last-child td{border-bottom:0}
     </div>
     <ol class="features steps">
       <li class="feature">
-        <span class="number">01 / INSTAGRAM</span>
+        <span class="number">01 / Instagram</span>
         <h3>Passe en compte Créateur.</h3>
         <p>Dans l’appli Instagram&nbsp;: Profil, les trois traits, «&nbsp;Type de compte et outils&nbsp;», puis «&nbsp;Passer à un compte professionnel&nbsp;» et «&nbsp;Créateur&nbsp;». C’est gratuit, mais un compte privé devient public. Déjà en compte pro&nbsp;? Passe à la suite. <a href="https://help.instagram.com/502981923235522" target="_blank" rel="noopener noreferrer">Voir le guide d’Instagram</a></p>
       </li>
       <li class="feature">
-        <span class="number">02 / TON COMPTE</span>
+        <span class="number">02 / Ton compte</span>
         <h3>Crée ton accès BeatReply.</h3>
         <p>Pendant la bêta, l’accès se fait sur invitation. Entre ton adresse mail et recopie le code reçu&nbsp;: pas de mot de passe à retenir. Indique ensuite ton nom d’artiste et ta plateforme de vente (BeatStars, Airbit…).</p>
       </li>
       <li class="feature">
-        <span class="number">03 / CONNEXION</span>
+        <span class="number">03 / Connexion</span>
         <h3>Relie ton Instagram.</h3>
         <p>Dans «&nbsp;Profil&nbsp;», touche «&nbsp;Connecter Instagram&nbsp;» et accepte les autorisations. Pas besoin de page Facebook.</p>
       </li>
       <li class="feature">
-        <span class="number">04 / CATALOGUE</span>
+        <span class="number">04 / Catalogue</span>
         <h3>Ajoute tes prods et tes prix.</h3>
         <p>Une par une ou toute une liste, avec le style, le BPM et la tonalité. Ajoute le prix de tes licences dans «&nbsp;Profil&nbsp;»&nbsp;: ton assistant répond avec ces infos.</p>
       </li>
       <li class="feature">
-        <span class="number">05 / PERSONNALITÉ</span>
+        <span class="number">05 / Personnalité</span>
         <h3>Règle sa façon de parler.</h3>
         <p>Choisis un style et un ton, puis ajoute tes consignes. Un aperçu te montre comment ton assistant répond.</p>
       </li>
       <li class="feature">
-        <span class="number">06 / ACTIVATION</span>
+        <span class="number">06 / Activation</span>
         <h3>Teste, puis laisse tourner.</h3>
         <p>Active l’assistant et demande à un contact de t’écrire comme s’il cherchait une prod. Un bouton en haut de l’écran met l’assistant en pause quand tu veux.</p>
       </li>
@@ -621,7 +619,7 @@ tbody tr:last-child td{border-bottom:0}
 
 <footer>
   <div class="wrap">
-    <span><span aria-hidden="true">∞</span> BeatReply — Automatisation des DM pour le beatmaking</span>
+    <span class="footer-brand"><img src="assets/beatreply-mark.png" alt="" width="24" height="14"> BeatReply — Automatisation des DM pour le beatmaking</span>
     <nav aria-label="Liens légaux">
       <a href="contact.html">Contact</a>
       <a href="/lp-beatreply/politique-de-confidentialite.html">Confidentialité</a>
