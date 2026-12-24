@@ -8,9 +8,9 @@
   var EMOJIS = ['Aucun', 'Modéré', 'Élevé'], LENGTHS = ['Courtes', 'Équilibrées', 'Détaillées'];
   // By tone: the price, more words, the question; then the emojis.
   var SAY = [
-    ['Yes, c’est 70\u00a0€ la WAV\u00a0!', 'Dis\u2011moi le style que tu cherches et je te guide.', 'Je t’envoie le lien de ma boutique\u00a0?', ['🔥', '🎶']],
-    ['La licence WAV est à 70\u00a0€.', 'Si tu cherches un style en particulier, dis\u2011le\u2011moi et je te guide.', 'Tu veux le lien de ma boutique pour écouter les prods\u00a0?', ['🙌', '🎶']],
-    ['Bonjour, la licence WAV est proposée à 70\u00a0€.', 'Si vous recherchez un style en particulier, je peux vous orienter.', 'Souhaitez\u2011vous le lien de ma boutique pour écouter les prods\u00a0?', ['🙂', '🎶']]
+    ['Yes, c’est 70\u00a0€ la WAV\u00a0!', 'Dis\u2011moi le style que tu cherches et je te guide.', 'Je t’envoie le lien de ma boutique\u00a0?', ['🔥', '🙌']],
+    ['La licence WAV est à 70\u00a0€.', 'Si tu cherches un style en particulier, dis\u2011le\u2011moi et je te guide.', 'Tu veux le lien de ma boutique pour écouter les prods\u00a0?', ['🙌', '🔥']],
+    ['Bonjour, la licence WAV est proposée à 70\u00a0€.', 'Si vous recherchez un style en particulier, je peux vous orienter.', 'Souhaitez\u2011vous le lien de ma boutique pour écouter les prods\u00a0?', ['🙂', '✨']]
   ];
   function reply(tone, emoji, length) {
     var s = SAY[tone], text = s[0] + (emoji === 2 ? '\u00a0' + s[3][0] : '');
