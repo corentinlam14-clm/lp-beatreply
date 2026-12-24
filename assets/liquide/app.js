@@ -219,7 +219,7 @@
       if (text === null) { m.classList.add('dots'); m.innerHTML = '<i></i><i></i><i></i>'; m.setAttribute('aria-label', 'L’assistant écrit'); }
       else {
         var small = document.createElement('small'); small.textContent = who; m.appendChild(small);
-        text.replace(/ ([?!:;])/g, '\u00a0$1').split(T.link).forEach(function (part, i) { if (i) { var u = document.createElement('u'); u.textContent = T.link; m.appendChild(u); } m.appendChild(document.createTextNode(part)); });
+        text.replace(/ ([?!:;])/g, '\u00a0$1').split(T.links).forEach(function (part, i) { if (i % 2) { var u = document.createElement('u'); u.textContent = part; m.appendChild(u); } else m.appendChild(document.createTextNode(part)); });
       }
       talk.box.appendChild(pane(m)); m._born = now; talk.msgs.push(m); talk.measure();
       if (from) { var a = from.getBoundingClientRect(), b = talk.box.getBoundingClientRect(); m._from = [a.left - b.left - m.offsetLeft, a.top - b.top - m._top + Math.max(talk.up, talk.over)]; }

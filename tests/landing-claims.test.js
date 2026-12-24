@@ -53,3 +53,15 @@ test('step 4 shows prods with their key and tempo, the same as in the demo', () 
   assert.equal(rows.length, 2);
   for (const [, title, key, bpm] of rows) assert.match(talk, new RegExp(`${title}[^']*${bpm} BPM en ${key} Minor`));
 });
+
+test('demo: one prod comes with its own link, the whole catalogue with the shop link', () => {
+  const window = {};
+  new Function('window', fs.readFileSync(path.join(root, 'assets/liquide/talk.js'), 'utf8'))(window);
+  const { nodes, links } = window.BeatTalk;
+  const shown = (id) => nodes[id].bot.split(links).filter((part) => part.startsWith('beatstars')).map((l) => l.replace(/\u2011/g, '-'));
+  assert.deepEqual(shown('chill'), ['beatstars.com/ton-nom/palm-shade']);
+  assert.deepEqual(shown('fort'), ['beatstars.com/ton-nom/boulevard']);
+  assert.deepEqual(shown('ecoute'), ['beatstars.com/ton-nom/midnight-soul']);
+  assert.deepEqual(shown('reel'), ['beatstars.com/ton-nom/velvet-night']);
+  for (const id of ['lien', 'catalogue']) assert.deepEqual(shown(id), ['beatstars.com/ton-nom'], id);
+});
