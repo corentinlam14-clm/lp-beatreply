@@ -188,9 +188,9 @@ test('a blocked icon is tapped to retry', async () => {
 
 test('the icon has a fixed accessible name in the page, with a title for sighted users', () => {
   const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
-  const tag = html.match(/<button[^>]*id="copper-music-toggle"[^>]*>/)[0];
+  const tag = html.match(/<button[^>]*id="music"[^>]*>/)[0];
   assert.match(tag, /aria-label="Musique"/);
-  assert.match(tag, /title="Couper la musique"/);
+  assert.match(tag, /title="Allumer la musique"/);
 });
 
 test('blocked storage never breaks anything', () => {

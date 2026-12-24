@@ -2,15 +2,47 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const html = fs.readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const plain = html.replace(/&nbsp;/g, ' ');
 
 test('no « Prendre la main » button: in the app, answering is what stops the assistant', () => {
   assert.doesNotMatch(html, /Prendre la main/);
 });
 
 test('every mention of a number of relances is marked as coming', () => {
-  const items = html.match(/<li>\d+ relances.*?<\/li>/g);
-  assert.equal(items.length, 2);
-  for (const item of items) assert.match(item, /Bientôt/);
-  assert.match(html, /Relances automatiques <span class="soon">Bientôt/);
+  const rows = plain.split('<tr ').slice(1).filter((row) => /relances/i.test(row.split('</tr>')[0]));
+  assert.equal(rows.length, 2);
+  for (const row of rows) assert.match(row, /<span class="soon-tag">Bientôt<\/span>/);
+  assert.doesNotMatch(plain, /<li>\d+ relances/);
+});
+
+test('no unlimited conversations: the limits are not decided', () => {
+  assert.doesNotMatch(plain, /illimitée/i);
+});
+
+test('the cards and the table show the same prices', () => {
+  const cards = [...plain.matchAll(/<p class="price">([\d,]+) € <small>par mois/g)].map((m) => m[1]);
+  const table = [...plain.matchAll(/>([\d,]+) €\/mois</g)].map((m) => m[1]);
+  assert.equal(cards.length, 2);
+  assert.deepEqual(table, cards);
+});
+
+test('the page can be found, and every file and page it points to exists', () => {
+  assert.doesNotMatch(html, /noindex/);
+  const links = [...html.matchAll(/(?:href|src)="([^"#:]+)(?:#[^"]*)?"/g)].map((m) => m[1].split('?')[0]);
+  for (const page of ['contact.html', 'cgu.html', 'mentions-legales.html', 'politique-de-confidentialite.html']) {
+    assert.ok(links.includes(page), page);
+  }
+  for (const link of links) assert.ok(fs.existsSync(path.join(root, link)), link);
+});
+
+test('links from the other pages land on a part that exists', () => {
+  for (const page of ['contact.html', 'tarifs.html']) {
+    const text = fs.readFileSync(path.join(root, page), 'utf8');
+    for (const [, id] of text.matchAll(/index\.html#([a-z]+)/g)) {
+      assert.match(html, new RegExp(`id="${id}"`), `${page} #${id}`);
+    }
+  }
 });

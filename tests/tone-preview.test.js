@@ -29,5 +29,5 @@ test('the 3 presets come in the same order as in the app, on the page too', () =
   const order = ['Familier', 'Naturel', 'Professionnel'];
   assert.deepEqual(Object.keys(TONES), order);
   const page = require('node:fs').readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
-  assert.deepEqual([...page.matchAll(/data-tone="(\w+)"/g)].map((match) => match[1]), order);
+  assert.deepEqual([...page.matchAll(/data-tone="\d">(\w+)</g)].map((match) => match[1]), order);
 });
