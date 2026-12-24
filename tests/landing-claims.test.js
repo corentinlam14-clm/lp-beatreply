@@ -22,9 +22,10 @@ test('prices and monthly limits decided on 24 Dec 2026, the same on the cards an
   assert.doesNotMatch(plain, /illimitée/i);
   assert.doesNotMatch(plain, /19,99|29,99/);
   const card = (name) => plain.split(`<h3>${name}</h3>`)[1].split('</article>')[0];
+  assert.match(card('Essai gratuit'), /14 jours[^]*<li>Jusqu’à 15 conversations<\/li>/);
   assert.match(card('Standard'), /9,99 €[^]*<li>Jusqu’à 30 conversations par mois<\/li>/);
   assert.match(card('Premium'), /14,99 €[^]*<li>Jusqu’à 60 conversations par mois<\/li>/);
-  assert.match(plain, /Conversations gérées par l’assistant<\/td><td role="cell">5 au total<\/td><td role="cell">30 par mois<\/td><td role="cell">60 par mois<\/td>/);
+  assert.match(plain, /Conversations gérées par l’assistant<\/td><td role="cell">15 au total<\/td><td role="cell">30 par mois<\/td><td role="cell">60 par mois<\/td>/);
 });
 
 test('the cards and the table show the same prices', () => {
