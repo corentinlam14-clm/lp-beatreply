@@ -46,3 +46,10 @@ test('links from the other pages land on a part that exists', () => {
     }
   }
 });
+
+test('step 4 shows prods with their key and tempo, the same as in the demo', () => {
+  const talk = fs.readFileSync(path.join(root, 'assets/liquide/talk.js'), 'utf8').replace(/\\u00a0/g, ' ');
+  const rows = [...plain.matchAll(/<em>([^<]+)<b>([A-G]#?) Min - (\d+) BPM<\/b><\/em>/g)];
+  assert.equal(rows.length, 2);
+  for (const [, title, key, bpm] of rows) assert.match(talk, new RegExp(`${title}[^']*${bpm} BPM en ${key} Minor`));
+});
