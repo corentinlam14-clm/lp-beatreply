@@ -26,10 +26,12 @@ test('the length slider makes the answer longer each time, and it always gives t
   });
 });
 
-test('only Professionnel says « vous », and no answer promises to sell here', () => {
+// The assistant was never told to say « vous »: asked for real in Professionnel
+// (2026-12-25), it answered « merci pour ton message ».
+test('every tone says « tu », like the real assistant, and Professionnel opens with « Bonjour »', () => {
   all((emoji, length) => {
     assert.match(reply(2, emoji, length), /^Bonjour/);
-    for (const tone of [0, 1]) assert.doesNotMatch(reply(tone, emoji, length), /vous\b/i);
+    for (const tone of [0, 1, 2]) assert.doesNotMatch(reply(tone, emoji, length), /vous\b|ez\b/i);
   });
 });
 

@@ -11,11 +11,20 @@ test('no « Prendre la main » button: in the app, answering is what stops the a
   assert.doesNotMatch(html, /Prendre la main/);
 });
 
-test('every mention of a number of relances is marked as coming', () => {
-  const rows = plain.split('<tr ').slice(1).filter((row) => /relances/i.test(row.split('</tr>')[0]));
-  assert.equal(rows.length, 2);
-  for (const row of rows) assert.match(row, /<span class="soon-tag">Bientôt<\/span>/);
-  assert.doesNotMatch(plain, /<li>\d+ relances/);
+// Corentin, 2026-12-25: the plans start with what has been seen working; the
+// rest is tested first, then added. To come back here, each needs its proof:
+// - replies that follow the buyer's way of writing: measured, no visible difference;
+// - relances: switched off in the app.
+test('the plans promise only what has been seen working', () => {
+  for (const promise of [
+    /écrit comme l’acheteur|façon d’écrire/i,
+    /s’adapte à chaque acheteur|calées sur l’acheteur/i,
+    /Plus poussé/i,
+    /relance/i,
+    /Bientôt<\/span>/,
+  ]) {
+    assert.doesNotMatch(plain, promise);
+  }
 });
 
 test('prices and monthly limits decided on 24 Dec 2026, the same on the cards and in the table', () => {
