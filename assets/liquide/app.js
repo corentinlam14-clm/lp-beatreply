@@ -56,6 +56,7 @@
     // The messages to send float beside the phone, or wait inside it on a phone.
     var home = innerWidth <= 820 ? talk.box : $('.play');
     if (talk.picks.parentNode !== home) home.appendChild(talk.picks);
+    var seat = innerWidth <= 820 ? $('.nav-end') : document.body; if (hop.el.parentNode !== seat) seat.insertBefore(hop.el, seat === document.body ? spacer : seat.firstChild);
     var nw = innerWidth, nh = innerHeight;
     // A phone's address bar sliding away must not move the page.
     if (force || nw !== W || Math.abs(nh - H) > 160 || nw > 820) {
@@ -361,7 +362,7 @@
   function panes() {
     var list = [];
     glass.forEach(function (el) {
-      if (el.offsetParent === null && el !== nav && el !== traveler) return;
+      if (el.offsetParent === null && el !== nav && el !== traveler && el !== hop.el || el === hop.el && (small || !el.offsetWidth)) return;
       var r = el.getBoundingClientRect();
       if (r.bottom < -80 || r.top > innerHeight + 80 || r.right < -80 || r.left > W + 80) return;
       var o = 1, sc = 1, rot = 0, n = el;
@@ -387,9 +388,36 @@
     return list;
   }
 
+  // The button that goes one section further (its rules are in hop.js).
+  var HOP = window.BeatHop, hop = { el: $('#hop'), name: $('#hop-name b'), box: $('#hop-name'), touch: matchMedia('(pointer: coarse)').matches, open: 0, turn: 0, trip: null, at: -1 };
+  function doHop(dt) {
+    var max = world.offsetHeight - H, T = hop.trip;
+    if (T) {
+      T.t += dt; var u = Math.min(1, T.t / T.d); target = mix(T.from, HOP.place(T.i, S, H, max), ease(u));
+      if (!film) scrollTo({ top: target, behavior: 'instant' });
+      if (u === 1) hop.trip = null;
+    }
+    // On the way it keeps the name of the place it is going to.
+    var next = hop.trip ? hop.trip.i : HOP.after(HOP.here(S, target, H, max)), name = HOP.STOPS[next][1];
+    if (hop.at !== next) { hop.at = next; hop.name.textContent = name; hop.el.setAttribute('aria-label', next ? 'Section suivante : ' + name : name); hop.el.title = next ? '' : name; }
+    var k = calm ? 1 : 1 - Math.exp(-dt * 11);
+    hop.open += ((next && (hop.el._over || hop.el.matches(':focus-visible')) ? 1 : 0) - hop.open) * k; hop.turn += ((next ? 0 : 180) - hop.turn) * k;
+    if (!small) hop.box.style.width = (hop.name.offsetWidth * hop.open).toFixed(1) + 'px';
+    hop.el.style.setProperty('--turn', hop.turn.toFixed(1) + 'deg'); hop.el.style.setProperty('--done', clamp(y / max, 0, 1).toFixed(4));
+  }
+  hop.el.addEventListener('click', function () {
+    var max = world.offsetHeight - H, i = HOP.after(hop.trip ? hop.trip.i : HOP.here(S, target, H, max)), to = HOP.place(i, S, H, max);
+    if (calm) { go(to); target = to; return; }
+    hop.trip = { i: i, from: target, t: 0, d: HOP.seconds(i, Math.abs(to - target) / H) };
+  });
+  // The visitor's own scroll always wins.
+  ['wheel', 'touchmove'].forEach(function (e) { addEventListener(e, function () { hop.trip = null; }, { passive: true }); });
+  addEventListener('keydown', function (e) { if (/^(Arrow|Page|Home|End)/.test(e.key) || (e.key === ' ' && e.target !== hop.el)) hop.trip = null; });
+
   function step(dt) {
     if (!calm) t += dt;
     now += dt;
+    doHop(dt);
     y += (target - y) * (calm ? 1 : 1 - Math.exp(-dt * (small ? 15 : 6.5)));
     if (Math.abs(target - y) < .05) y = target;
     travel += (y - lastY) / H * .5; lastY = y;
@@ -413,10 +441,10 @@
   var beat = $('#beat'), music = $('#music');
   music.addEventListener('click', function () { if (beat.paused) beat.play(); else beat.pause(); });
   ['play', 'pause'].forEach(function (e) { beat.addEventListener(e, function () { music.setAttribute('aria-pressed', String(!beat.paused)); music.title = beat.paused ? 'Allumer la musique' : 'Couper la musique'; }); });
-  addEventListener('scroll', function () { target = scrollY; }, { passive: true });
+  addEventListener('scroll', function () { if (hop.trip && !HOP.foreign(scrollY, target, hop.touch)) return; hop.trip = null; target = scrollY; }, { passive: true });
   addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') mouse = [e.clientX / W * 2 - 1, 1 - e.clientY / innerHeight * 2]; });
   addEventListener('click', function (e) { if (!e.target.closest('a,button,summary,details')) { hits.shift(); hits.push([e.clientX / W, 0, 1]); } });
-  function go(yy) { scrollTo({ top: yy, behavior: 'instant' }); }
+  function go(yy) { hop.trip = null; scrollTo({ top: yy, behavior: 'instant' }); }
   function reach(id) { var s = S[id]; if (!s) return false; go(s.top + (s.pin && s.top ? (s.h - H) * .12 : 0)); return true; }
   $$('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function (e) { if (reach(a.getAttribute('href').slice(1))) e.preventDefault(); }); });
   // An address with a part of the page in it (index.html#tarifs), old names included.
@@ -449,9 +477,9 @@
   y = target = film ? 0 : scrollY; lastY = y;
   if (scene) { var first = strings(); first.A = first.B = 1; scene.draw(first, [], []); }
   if (film) {
-    window.__ready = true;
+    window.__ready = true; window.__hop = hop;
     window.__info = function () { return { H: H, max: world.offsetHeight - H, tops: Object.keys(S).reduce(function (o, k) { o[k] = [S[k].top, S[k].h]; return o; }, {}) }; };
-    window.__step = function (yy, dt, mx, my) { target = yy; if (mx !== undefined) mouse = [mx, my]; step(dt); };
+    window.__step = function (yy, dt, mx, my) { if (yy !== null) target = yy; if (mx !== undefined) mouse = [mx, my]; step(dt); };
     step(0);
   } else {
     var last = performance.now(), n = 0, sum = 0, before = 0, done = false;

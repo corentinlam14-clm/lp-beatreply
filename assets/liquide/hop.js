@@ -1,0 +1,24 @@
+// The button that goes one section further: where it stops, what it says, how long
+// it takes. It only moves the scroll, so every animation plays on the way.
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.BeatHop = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  // [section, name, share of its travel where everything in it has arrived]
+  var STOPS = [['accueil', 'Retour en haut', 0], ['demo', 'La conversation', .92], ['essai', 'Essayer', .34], ['avant', 'Avant / après', .86], ['assistant', 'L’assistant', .92], ['style', 'Ton style', .86], ['depart', 'Les six étapes', .93], ['tarifs', 'Prix', 0], ['questions', 'Questions', 0], ['fin', 'Rejoindre la bêta', 1]];
+  // The section on screen: it counts a little before its top is reached.
+  function here(S, y, H, max) {
+    var n = 0;
+    STOPS.forEach(function (s, i) { if (y >= S[s[0]].top - H * .4) n = i; });
+    return y >= max - 4 ? STOPS.length - 1 : n;
+  }
+  function after(i) { return (i + 1) % STOPS.length; }
+  function place(i, S, H, max) { var s = S[STOPS[i][0]]; return Math.min(s.pin ? s.top + (s.h - H) * STOPS[i][2] : s.top, max); }
+  // From the number of screens to cross. The way back up is a quick rewind.
+  function seconds(i, screens) { return i ? Math.max(1.1, Math.min(2.9, .7 + screens * .5)) : 2.6; }
+  // Did somebody else move the page, with the scrollbar for example? A phone has no
+  // scrollbar, and Safari there may report a position some pixels off: never stop for it.
+  function foreign(at, expected, touch) { return !touch && Math.abs(at - expected) > 24; }
+  return { STOPS: STOPS, here: here, after: after, place: place, seconds: seconds, foreign: foreign };
+});
