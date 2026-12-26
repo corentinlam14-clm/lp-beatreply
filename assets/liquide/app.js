@@ -18,6 +18,9 @@
   try { scene = window.BeatScene($('#gl')); } catch (e) { console.error(e); }
   if (!scene) document.documentElement.classList.add('nogl');
 
+  // Three arrangements: a computer, a phone held up (small), a phone lying down (flat).
+  // The limits are those of the stylesheet. pocket: any phone.
+  var LYING = matchMedia('(min-width:560px) and (max-height:500px)'), flat = false, pocket = false;
   var W = 0, H = 0, GH = 0, small = false, S = {}, t = 0, y = 0, target = 0, lastY = 0, travel = 0;
   var now = 0, mouse = [0, 0], cam = [0, 0], hits = [[0, 9, 0], [0, 9, 0], [0, 9, 0], [0, 9, 0]], beatNow = 0;
   var tone = 0, travelSize = [0, 0], sharp = 1;
@@ -52,15 +55,22 @@
     put(el, 0, (1 - v) * (from || 70) - out * 90, 1 + out * .06, 0, v * (1 - out), (1 - v) * 14 + out * 12);
   }
 
+  // The height that stays visible whether the address bar is there or not.
+  var steady = document.createElement('i'); steady.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden'; document.body.appendChild(steady);
+  // The place to come back to while a phone is being turned round.
+  var kept = null, settle = 0;
   function layout(force) {
+    // Not LYING.matches: Safari announces the new size before it applies the new rules.
+    var nw = innerWidth, nh = innerHeight, lying = nw >= 560 && nh <= 500, hand = lying || nw <= 820, at = null;
+    if (hand) nh = Math.min(nh, steady.offsetHeight || nh);
     // The messages to send float beside the phone, or wait inside it on a phone.
-    var home = innerWidth <= 820 ? talk.box : $('.play');
+    var home = hand ? talk.box : $('.play');
     if (talk.picks.parentNode !== home) home.appendChild(talk.picks);
-    var seat = innerWidth <= 820 ? $('.nav-end') : document.body; if (hop.el.parentNode !== seat) seat.insertBefore(hop.el, seat === document.body ? spacer : seat.firstChild);
-    var nw = innerWidth, nh = innerHeight;
+    var seat = hand ? $('.nav-end') : document.body; if (hop.el.parentNode !== seat) seat.insertBefore(hop.el, seat === document.body ? spacer : seat.firstChild);
     // A phone's address bar sliding away must not move the page.
-    if (force || nw !== W || Math.abs(nh - H) > 160 || nw > 820) {
-      W = nw; H = nh; small = W <= 820;
+    if (force || nw !== W || lying !== flat || Math.abs(nh - H) > 160 || !hand) {
+      if (S.fin && hand) at = kept || HOP.spot(S, target, H);
+      W = nw; H = nh; flat = lying; pocket = hand; small = hand && !lying; if (hand) nav.style.width = '';
       document.documentElement.style.setProperty('--vh', H / 100 + 'px');
     }
     $$('section').forEach(function (s) { S[s.id] = { el: s, pin: $('.pin', s), top: s.offsetTop, h: s.offsetHeight }; });
@@ -69,20 +79,30 @@
     var slot = $('#slot'); slot.style.width = travelSize[0] + 'px'; slot.style.height = travelSize[1] + 'px';
     tuning.reserve(dl.box); fit(); talk.pack(); talk.measure();
     spacer.style.height = world.offsetHeight + 'px';
-    GH = small ? Math.max(innerHeight, $('#gl').clientHeight) : innerHeight;
-    if (scene) scene.resize(W, GH, film ? (window.devicePixelRatio || 1) : Math.min(window.devicePixelRatio || 1, small ? 2 : 1.75) * sharp);
+    if (at) { hop.trip = null; y = target = lastY = HOP.back(S, at, H); if (Math.abs(target - scrollY) > 1) scrollTo({ top: target, behavior: 'instant' }); }
+    GH = pocket ? Math.max(innerHeight, $('#gl').clientHeight) : innerHeight;
+    if (scene) scene.resize(W, GH, film ? (window.devicePixelRatio || 1) : Math.min(window.devicePixelRatio || 1, pocket ? 2 : 1.75) * sharp);
   }
   // On a phone, what is under the title gets the height that is really left:
   // a browser with its bars leaves 650 pixels where the full screen has 850.
   function fit() {
     var act = $('#accueil .actions'), dms = [hero.dms[0], hero.dms[1]], ph = chat.phone;
-    dms.concat(trk.clips).forEach(function (el) { el.style.top = ''; }); dms[1].style.display = ''; ph.style.height = ''; chat.need = [0, 0, 0, 0, 0];
-    if (!small) return;
-    hero.base = act.offsetTop + act.offsetHeight; hero.zone = H - hero.base;
-    var three = hero.zone > 200; hero.at = three ? [.20, .51, .82] : [.27, .73, 1];
-    dms.forEach(function (el, i) { el.style.top = hero.base + hero.zone * hero.at[i + 1] + 'px'; }); if (!three) dms[1].style.display = 'none';
+    hero.dms.concat(trk.clips).forEach(function (el) { el.style.top = el.style.left = el.style.display = ''; }); ph.style.height = ''; hero.fit = 1; chat.need = [0, 0, 0, 0, 0];
+    if (!pocket) return;
+    if (flat) {
+      // Beside the title and beside the button: only what has the room for it.
+      var h1 = $('#accueil h1'), left = nav.offsetLeft - nav.offsetWidth / 2; hero.row = act.offsetTop + act.offsetHeight / 2;
+      hero.room = act.offsetLeft - left - 14; hero.x = left + hero.room / 2;
+      var free = (W - hero.lines[0].offsetWidth) / 2 - left - 12, two = [hero.dms[2], hero.dms[3]], fits = two.every(function (d) { return d.offsetWidth <= free; });
+      two.forEach(function (d) { d.style.top = h1.offsetTop + hero.lines[0].offsetHeight + 'px'; if (!fits) d.style.display = 'none'; });
+      hero.fit = Math.min(1, hero.room / dms[0].offsetWidth); dms[0].style.top = hero.row + 'px'; dms[0].style.left = W - hero.x + 'px'; if (hero.fit < .86) dms[0].style.display = 'none';
+    } else {
+      hero.base = act.offsetTop + act.offsetHeight; hero.zone = H - hero.base;
+      var three = hero.zone > 200; hero.at = three ? [.20, .51, .82] : [.27, .73, 1];
+      dms.forEach(function (el, i) { el.style.top = hero.base + hero.zone * hero.at[i + 1] + 'px'; }); if (!three) dms[1].style.display = 'none';
+    }
 
-    var list = $('.thread'), top = list.offsetTop, room = H - ph.offsetTop - chat.ping.offsetHeight - (H - chat.ping.offsetTop - chat.ping.offsetHeight) - 14;
+    var list = $('.thread'), top = list.offsetTop, room = flat ? H - ph.offsetTop - 12 : H - ph.offsetTop - chat.ping.offsetHeight - (H - chat.ping.offsetTop - chat.ping.offsetHeight) - 14;
     if (ph.offsetHeight > room) {
       var inner = room - top - 16; ph.style.height = room + 'px';
       // Always a whole number of messages: none stays cut in half under the name.
@@ -91,6 +111,7 @@
     }
     [chat.slot].concat(chat.msgs).forEach(function (m) { m._top = m.offsetTop - top; });
 
+    if (!small) return;
     var h = $('#assistant h2'), from = h.offsetTop + h.offsetHeight, sum = trk.clips.reduce(function (n, c) { return n + c.offsetHeight; }, 0);
     trk.gap = clamp((H - from - 14 - sum) / 3.6, 10, H * .08); from += trk.gap * .9;
     trk.clips.forEach(function (c) { c.style.top = from + c.offsetHeight / 2 + 'px'; from += c.offsetHeight + trk.gap; c._lane = from - trk.gap / 2; });
@@ -107,10 +128,11 @@
     });
     var v = land(i0, .8, 1.9), out = ramp(go, .04, .34);
     rise(hero.lead, v, 40, out); rise(hero.act, land(i0, .95, 2.0), 40, out);
+    var float = flat ? .4 : 1; // little room beside the title of a phone lying down
     hero.dms.forEach(function (d, i) {
       var z = parseFloat(d.dataset.depth), a = land(i0, .9 + i * .14, 2.3 + i * .14), o = ramp(go, .18 + i * .03, .78 + i * .03);
-      put(d, Math.sin(t * .42 + i * 2.1) * 10 * z + cam[0] * -34 * z, Math.cos(t * .55 + i * 1.7) * 11 * z + (1 - a) * 120 - go * 260 * z + cam[1] * 26 * z,
-        mix(.7, 1, a) * (1 + go * .55 * z), parseFloat(d.dataset.rot) + Math.sin(t * .5 + i) * 1.4, a * (1 - o));
+      put(d, (Math.sin(t * .42 + i * 2.1) * 10 * z + cam[0] * -34 * z) * float, Math.cos(t * .55 + i * 1.7) * 11 * z * float + (1 - a) * 120 - go * 260 * z + cam[1] * 26 * z,
+        (i ? 1 : hero.fit) * mix(.7, 1, a) * (1 + go * .55 * z), (parseFloat(d.dataset.rot) + Math.sin(t * .5 + i) * 1.4) * mix(float, 1, .3), a * (1 - o));
     });
   }
 
@@ -121,7 +143,7 @@
     chat.lines.forEach(function (l, i) { rise(l, land(p, -.10 + i * .035, .06 + i * .035), 80, out); });
     rise(chat.box, land(p, .0, .14), 80, out);
     var a = land(p, -.12, .10), swing = Math.sin(t * .5);
-    put(chat.phone, small ? 0 : cam[0] * -14, (1 - a) * H * .55 + swing * (small ? 3 : 8) - out * H * .5, mix(.88, 1, a), (1 - a) * 5 + (small ? 0 : swing * .5), a * (1 - out * .9));
+    put(chat.phone, pocket ? 0 : cam[0] * -14, (1 - a) * H * .55 + swing * (pocket ? 3 : 8) - out * H * .5, mix(.88, 1, a), (1 - a) * 5 + (pocket ? 0 : swing * .5), a * (1 - out * .9));
     var up = 0; chat.need.forEach(function (n, i) { up = mix(up, n, ramp(p, when[i] - .03, when[i] + .04)); });
     var stay = function (m) { return up > m._top ? clamp(1 - (up - m._top) / (m.offsetHeight * .45), 0, 1) : 1; };
     chat.msgs.forEach(function (m, i) {
@@ -139,18 +161,18 @@
     var stop = p > .74 ? 'À toi de jouer' : 'L’assistant répond';
     if (chat.st !== stop) { chat.state.textContent = stop; chat.st = stop; chat.state.style.color = p > .74 ? 'var(--copper)' : ''; }
     var g = land(p, .745, .82);
-    put(chat.ping, (1 - g) * (small ? 0 : 130), (1 - g) * 50 + Math.sin(t * .8 + 1) * 5, mix(.6, 1, g), (1 - g) * -6 + (small ? 0 : -2 + Math.sin(t * .6)), g * (1 - out));
+    put(chat.ping, (1 - g) * (pocket ? 0 : 130), (1 - g) * 50 + Math.sin(t * .8 + 1) * (flat ? 2 : 5), mix(.6, 1, g), (1 - g) * -6 + (pocket ? 0 : -2 + Math.sin(t * .6)), g * (1 - out));
   }
   // The first DM leaves the opening screen and lands in the conversation.
   function doTraveler() {
     var h = clamp(prog('accueil'), 0, 1), a = calm ? 1 : land(t, .85, 2.2);
-    var hx = W * (small ? .35 : .165), hy = small ? hero.base + hero.zone * hero.at[0] : H * .665;
+    var hx = flat ? hero.x : W * (small ? .35 : .165), hy = flat ? hero.row : small ? hero.base + hero.zone * hero.at[0] : H * .665, float = flat ? .3 : 1;
     var fly = ramp(y, S.demo.top - H * .98, S.demo.top + H * .10), r = chat.slot.getBoundingClientRect();
-    var x = mix(hx + Math.sin(t * .47) * 14 + cam[0] * -44, r.left + r.width / 2, fly);
-    var yy = mix(hy + Math.cos(t * .6) * 13 + (1 - a) * 120 + cam[1] * 30 - h * H * .1, r.top + r.height / 2, fly) - Math.sin(fly * Math.PI) * H * .10;
+    var x = mix(hx + (Math.sin(t * .47) * 14 + cam[0] * -44) * float, r.left + r.width / 2, fly);
+    var yy = mix(hy + (Math.cos(t * .6) * 13 + cam[1] * 30) * float + (1 - a) * 120 - h * H * .1, r.top + r.height / 2, fly) - Math.sin(fly * Math.PI) * H * .10;
     traveler.style.pointerEvents = fly < .05 ? 'auto' : 'none'; traveler.tabIndex = fly < .05 ? 0 : -1;
-    var big = small ? 1.12 : 1.24, sc = mix(big * (1 + h * .15), chat.phone._sc, fly);
-    put(traveler, x - travelSize[0] / 2, yy - travelSize[1] / 2, sc * mix(.7, 1, a), mix(-4 + Math.sin(t * .5) * 1.5, chat.phone._rot, fly) + Math.sin(fly * Math.PI) * 9, a * mix(1, chat.first * chat.phone._o * (y > S.demo.top + S.demo.h - H ? 1 - ramp(prog('demo'), .955, 1.06) : 1), fly));
+    var big = flat ? Math.min(1, hero.room / travelSize[0]) : small ? 1.12 : 1.24, sc = mix(big * (1 + h * .15), chat.phone._sc, fly);
+    put(traveler, x - travelSize[0] / 2, yy - travelSize[1] / 2, sc * mix(.7, 1, a), mix((-4 + Math.sin(t * .5) * 1.5) * mix(float, 1, .3), chat.phone._rot, fly) + Math.sin(fly * Math.PI) * 9, a * mix(1, chat.first * chat.phone._o * (y > S.demo.top + S.demo.h - H ? 1 - ramp(prog('demo'), .955, 1.06) : 1), fly));
   }
 
   var trk = { lines: $$('#assistant .l'), clips: $$('.clip') };
@@ -177,11 +199,13 @@
     tone = ramp(p, .30, .42) + ramp(p, .62, .74);
     var ang = -52 + tone * 52;
     put(dl.knob, 0, Math.sin(t * .5) * 6, mix(.5, 1, a) * (1 - out * .3), ang, a * (1 - out));
-    var R = small ? dl.knob.offsetWidth / 2 + 52 : 192;
+    var R = small ? dl.knob.offsetWidth / 2 + 52 : flat ? dl.knob.offsetWidth / 2 + 28 : 192, wide = flat ? 30 : 0, zone = dl.knob.parentNode.offsetWidth;
     dl.tones.forEach(function (el, i) {
       var th = (-52 + i * 52) * Math.PI / 180, near = 1 - clamp(Math.abs(tone - i), 0, 1);
-      var ex = i === 1 ? 0 : (i ? 1 : -1) * (small ? 16 : 34);
-      put(el, Math.sin(th) * R * mix(.4, 1, a) + ex - el.offsetWidth / 2, -Math.cos(th) * R * mix(.4, 1, a) - el.offsetHeight / 2 + Math.sin(t * .5 + i * .8) * 6, mix(.7, 1 + near * .07, a), 0, a * (1 - out));
+      var ex = i === 1 ? 0 : (i ? 1 : -1) * (small ? 16 : flat ? 24 : 34);
+      var x = Math.sin(th) * (R + wide) * mix(.4, 1, a) + ex, half = el.offsetWidth / 2;
+      if (flat) x = clamp(x, half - 4 - el.offsetLeft, zone + 4 - el.offsetLeft - half);
+      put(el, x - half, -Math.cos(th) * R * mix(.4, 1, a) - el.offsetHeight / 2 + Math.sin(t * .5 + i * .8) * 6, mix(.7, 1 + near * .07, a), 0, a * (1 - out));
       el._cop = ease(near); el.style.color = near > .5 ? '#24160c' : '';
     });
     dl.ans.forEach(function (el, i) { var n = ease(clamp(1 - Math.abs(tone - i) * 2.2, 0, 1)); el.style.opacity = n; el.style.transform = 'translateY(' + ((i - tone) * 26).toFixed(1) + 'px)'; });
@@ -212,7 +236,7 @@
     lines: $$('#essai .l'), lead: $('#essai .lead'), phone: $('#try'), box: $('#talk'), picks: $('#picks'), list: $$('.pick'), next: $('#next'), why: $('#why'), hand: $('#hand'), back: $('#back'), say: $('#say'),
     msgs: [], todo: [], up: 0, mine: false, id: null, seen: false,
     // A short phone keeps the messages that fit, never a cut one.
-    pack: function () { talk.list.forEach(function (b) { b.style.display = ''; }); if (!small) return; [4, 1, 3].forEach(function (i) { if (talk.picks.scrollHeight > talk.box.clientHeight + 1) talk.list[i].style.display = 'none'; }); },
+    pack: function () { talk.list.forEach(function (b) { b.style.display = ''; }); if (!pocket) return; [4, 1, 3, 5, 2, 0].forEach(function (i) { if (Math.max.apply(null, talk.list.map(function (b) { return b.offsetTop + b.offsetHeight; })) > talk.box.clientHeight + 1) talk.list[i].style.display = 'none'; }); },
     measure: function () { talk.room = talk.box.clientHeight; talk.msgs.forEach(function (m) { m._top = m.offsetTop; m._h = m.offsetHeight; }); var l = talk.msgs[talk.msgs.length - 1]; talk.over = l ? Math.max(0, l._top + l._h + 4 - talk.room) : 0; },
     wait: function (s, f) { talk.todo.push([now + s, f]); },
     add: function (who, text, from) {
@@ -230,7 +254,7 @@
     clear: function () { talk.todo = []; talk.msgs.slice().forEach(talk.drop); talk.up = talk.over = 0; talk.chips([]); talk.id = null; talk.phone.classList.remove('on'); talk.list.forEach(function (b) { b._glow = 0; b.removeAttribute('aria-current'); }); },
     tell: function (s) { talk.why.textContent = s; },
     turn: function (mine) {
-      talk.mine = mine; talk.hand.textContent = mine ? (innerWidth <= 820 ? 'Rendre la main' : 'Rendre la main à l’assistant') : 'Reprendre la main'; talk.hand.setAttribute('aria-pressed', String(mine));
+      talk.mine = mine; talk.hand.textContent = mine ? (pocket ? 'Rendre la main' : 'Rendre la main à l’assistant') : 'Reprendre la main'; talk.hand.setAttribute('aria-pressed', String(mine));
       talk.say.placeholder = mine ? 'Réponds, c’est toi le beatmaker' : 'Écris comme un artiste';
     },
     chips: function (ids) {
@@ -263,15 +287,15 @@
     var p = prog('essai'), out = ramp(p, .93, 1.12), a = land(p, -.38, .06);
     talk.lines.forEach(function (l, i) { rise(l, land(p, -.34 + i * .07, .05 + i * .07), 80, out); });
     rise(talk.lead, land(p, -.18, .12), 60, out); rise(talk.why, land(p, -.08, .18), 40, out);
-    put(talk.phone, small ? 0 : cam[0] * -14, (1 - a) * H * .5 + Math.sin(t * .5) * (small ? 2 : 6) - out * H * .4, mix(.9, 1, a), (1 - a) * -4, a * (1 - out));
+    put(talk.phone, pocket ? 0 : cam[0] * -14, (1 - a) * H * .5 + Math.sin(t * .5) * (pocket ? 2 : 6) - out * H * .4, mix(.9, 1, a), (1 - a) * -4, a * (1 - out));
     // Someone who only scrolls sees a first exchange start by itself.
-    if (!talk.seen && !small && p > -.02 && p < .9) talk.start('prix', talk.list[0]);
+    if (!talk.seen && !pocket && p > -.02 && p < .9) talk.start('prix', talk.list[0]);
     var due = talk.todo.filter(function (d) { return d[0] <= now; }); talk.todo = talk.todo.filter(function (d) { return d[0] > now; }); due.forEach(function (d) { d[1](); });
     talk.up += ((talk.over || 0) - talk.up) * (calm ? 1 : 1 - Math.exp(-dt * 11));
-    var hide = small ? clamp((talk.shut || 0), 0, 1) : 0; talk.shut = (talk.shut || 0) + ((talk.phone.classList.contains('on') ? 1 : 0) - (talk.shut || 0)) * (calm ? 1 : 1 - Math.exp(-dt * 12));
+    var hide = pocket ? clamp((talk.shut || 0), 0, 1) : 0; talk.shut = (talk.shut || 0) + ((talk.phone.classList.contains('on') ? 1 : 0) - (talk.shut || 0)) * (calm ? 1 : 1 - Math.exp(-dt * 12));
     talk.list.forEach(function (b, i) {
       var v = land(p, -.22 + i * .035, .10 + i * .035);
-      put(b, small ? 0 : (1 - v) * -120 + cam[0] * -18 * (1 + i % 3 * .5), (1 - v) * 60 + Math.sin(t * .55 + i * 1.6) * (small ? 1.5 : 5) - out * 90, mix(.8, 1, v), small ? 0 : [-1.6, 1.2, -.6, 1.5, -1.1, .8][i] + Math.sin(t * .4 + i) * .5, v * (1 - out) * (1 - hide));
+      put(b, pocket ? 0 : (1 - v) * -120 + cam[0] * -18 * (1 + i % 3 * .5), (1 - v) * 60 + Math.sin(t * .55 + i * 1.6) * (pocket ? 1.5 : 5) - out * 90, mix(.8, 1, v), pocket ? 0 : [-1.6, 1.2, -.6, 1.5, -1.1, .8][i] + Math.sin(t * .4 + i) * .5, v * (1 - out) * (1 - hide));
     });
     talk.picks.style.pointerEvents = hide > .5 ? 'none' : '';
     talk.msgs.forEach(function (m) {
@@ -362,7 +386,7 @@
   function panes() {
     var list = [];
     glass.forEach(function (el) {
-      if (el.offsetParent === null && el !== nav && el !== traveler && el !== hop.el || el === hop.el && (small || !el.offsetWidth)) return;
+      if (el.offsetParent === null && el !== nav && el !== traveler && el !== hop.el || el === hop.el && (pocket || !el.offsetWidth)) return;
       var r = el.getBoundingClientRect();
       if (r.bottom < -80 || r.top > innerHeight + 80 || r.right < -80 || r.left > W + 80) return;
       var o = 1, sc = 1, rot = 0, n = el;
@@ -402,7 +426,7 @@
     if (hop.at !== next) { hop.at = next; hop.name.textContent = name; hop.el.setAttribute('aria-label', next ? 'Section suivante : ' + name : name); hop.el.title = next ? '' : name; }
     var k = calm ? 1 : 1 - Math.exp(-dt * 11);
     hop.open += ((next && (hop.el._over || hop.el.matches(':focus-visible')) ? 1 : 0) - hop.open) * k; hop.turn += ((next ? 0 : 180) - hop.turn) * k;
-    if (!small) hop.box.style.width = (hop.name.offsetWidth * hop.open).toFixed(1) + 'px';
+    if (!pocket) hop.box.style.width = (hop.name.offsetWidth * hop.open).toFixed(1) + 'px';
     hop.el.style.setProperty('--turn', hop.turn.toFixed(1) + 'deg'); hop.el.style.setProperty('--done', clamp(y / max, 0, 1).toFixed(4));
   }
   hop.el.addEventListener('click', function () {
@@ -411,14 +435,14 @@
     hop.trip = { i: i, from: target, t: 0, d: HOP.seconds(i, Math.abs(to - target) / H) };
   });
   // The visitor's own scroll always wins.
-  ['wheel', 'touchmove'].forEach(function (e) { addEventListener(e, function () { hop.trip = null; }, { passive: true }); });
+  ['wheel', 'touchmove'].forEach(function (e) { addEventListener(e, function () { hop.trip = kept = null; }, { passive: true }); });
   addEventListener('keydown', function (e) { if (/^(Arrow|Page|Home|End)/.test(e.key) || (e.key === ' ' && e.target !== hop.el)) hop.trip = null; });
 
   function step(dt) {
     if (!calm) t += dt;
     now += dt;
     doHop(dt);
-    y += (target - y) * (calm ? 1 : 1 - Math.exp(-dt * (small ? 15 : 6.5)));
+    y += (target - y) * (calm ? 1 : 1 - Math.exp(-dt * (pocket ? 15 : 6.5)));
     if (Math.abs(target - y) < .05) y = target;
     travel += (y - lastY) / H * .5; lastY = y;
     cam[0] += (mouse[0] * .055 + (calm ? 0 : Math.sin(t * .23) * .035) - cam[0]) * Math.min(1, dt * 3);
@@ -433,7 +457,7 @@
     Object.keys(S).forEach(function (id) { var s = S[id]; if (s.pin) s.pin.style.transform = 'translate3d(0,' + clamp(y - s.top, 0, s.h - H).toFixed(2) + 'px,0)'; });
     doHero(); doChat(); doTraveler(); doTalk(dt); doWipe(dt); doTracks(); doDial(); doPads(); doFlow(); doEnd();
     // The menu gathers itself once the visitor starts to go down.
-    if (!small) nav.style.width = mix(Math.min(1180, W - 32), 800, ramp(y, H * .1, H * .8)).toFixed(1) + 'px';
+    if (!pocket) nav.style.width = mix(Math.min(1180, W - 32), 800, ramp(y, H * .1, H * .8)).toFixed(1) + 'px';
     if (scene && !window.__skip) scene.draw(strings(), panes(), veils());
   }
 
@@ -469,7 +493,13 @@
     var r = e.target.getBoundingClientRect(); if (r.top > 80 && r.bottom < H - 20) return;
     var id = (e.target.closest('section') || { id: 'accueil' }).id, s = S[id]; go(s.pin ? s.top + (s.h - H) * (id === 'fin' ? 1 : id === 'accueil' ? 0 : id === 'essai' ? .3 : .6) : y + r.top - H * .4);
   });
-  addEventListener('resize', function () { layout(); });
+  // A phone being turned changes size in several steps, and the browser moves the page
+  // meanwhile: come back to the same place at each step, and once more when it is over.
+  addEventListener('resize', function () {
+    if (pocket && innerWidth !== W) { kept = kept || HOP.spot(S, target, H); clearTimeout(settle); settle = setTimeout(function () { if (kept) layout(true); kept = null; }, 400); }
+    layout();
+  });
+  if (LYING.addEventListener) LYING.addEventListener('change', function () { layout(true); });
   $$('details').forEach(function (d) { d.addEventListener('toggle', function () { layout(); }); });
 
   layout(true);

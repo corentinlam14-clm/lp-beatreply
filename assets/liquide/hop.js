@@ -20,5 +20,12 @@
   // Did somebody else move the page, with the scrollbar for example? A phone has no
   // scrollbar, and Safari there may report a position some pixels off: never stop for it.
   function foreign(at, expected, touch) { return !touch && Math.abs(at - expected) > 24; }
-  return { STOPS: STOPS, here: here, after: after, place: place, seconds: seconds, foreign: foreign };
+  // When a phone is turned round, every section changes height: remember the section and
+  // the share of it already read, then find the same place again. Only the sizes given
+  // here count, never the page itself, which may already have changed.
+  function travel(s, H) { return s.pin ? s.h - H : s.h; }
+  function end(S, H) { return S.fin.top + S.fin.h - H; }
+  function spot(S, y, H) { var id = STOPS[here(S, y, H, end(S, H))][0]; return [id, (y - S[id].top) / travel(S[id], H)]; }
+  function back(S, kept, H) { var s = S[kept[0]]; return Math.max(0, Math.min(end(S, H), s.top + travel(s, H) * kept[1])); }
+  return { STOPS: STOPS, here: here, after: after, place: place, seconds: seconds, foreign: foreign, spot: spot, back: back };
 });

@@ -5,18 +5,22 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const { STOPS, here, after, place, seconds, foreign } = require('../assets/liquide/hop.js');
+const { STOPS, here, after, place, seconds, foreign, spot, back } = require('../assets/liquide/hop.js');
 
-// The page as it is laid out on a 900 pixel high window: scenes are pinned, the others flow.
-const H = 900;
-const S = {};
-let top = 0;
-for (const [, kind, id, len] of html.matchAll(/<section class="(scene|flow)[^"]*" id="([^"]+)"(?: data-len="([\d.]+)")?/g)) {
-  const h = kind === 'scene' ? Math.round(+len * H) : 1100;
-  S[id] = { top, h, pin: kind === 'scene' };
-  top += h;
+// The page as it is laid out on a window of a given height: scenes are pinned, the others flow.
+function laid(high, flow) {
+  const all = {};
+  let top = 0;
+  for (const [, kind, id, len] of html.matchAll(/<section class="(scene|flow)[^"]*" id="([^"]+)"(?: data-len="([\d.]+)")?/g)) {
+    const h = kind === 'scene' ? Math.round(+len * high) : flow;
+    all[id] = { top, h, pin: kind === 'scene' };
+    top += h;
+  }
+  return all;
 }
-const max = top - H;
+const H = 900;
+const S = laid(H, 1100);
+const max = S.fin.top + S.fin.h - H;
 
 test('every section of the page has its stop, in the order of the page', () => {
   assert.deepEqual(STOPS.map((s) => s[0]), Object.keys(S));
@@ -80,4 +84,24 @@ test('the page has the button once, loads its rules before the page script, and 
   assert.equal(html.split('id="hop"').length, 2);
   assert.match(html, /<button type="button" id="hop"[^>]*aria-label="[^"]+"/);
   assert.ok(html.indexOf('assets/liquide/hop.js') > 0 && html.indexOf('assets/liquide/hop.js') < html.indexOf('assets/liquide/app.js'));
+});
+
+// A phone turned round: every section changes height, the visitor must not change section.
+const up = laid(760, 1400);
+const down = laid(340, 620);
+const end = (all, high) => all.fin.top + all.fin.h - high;
+
+test('a phone turned round stays at the same place of the same section', () => {
+  STOPS.forEach(([id], i) => [0, .3, .5].forEach((share) => {
+    const y = up[id].top + (up[id].pin ? up[id].h - 760 : up[id].h) * share;
+    const kept = spot(up, y, 760);
+    const there = back(down, kept, 340);
+    assert.equal(kept[0], id);
+    assert.equal(here(down, there, 340, end(down, 340)), i, `${id} at ${share}, lying down`);
+    assert.ok(Math.abs(back(up, spot(down, there, 340), 760) - y) < 1, `${id} at ${share}, held up again`);
+  }));
+});
+
+test('the end of the page stays the end of the page when the phone is turned', () => {
+  assert.equal(back(down, spot(up, end(up, 760), 760), 340), end(down, 340));
 });
