@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const { STOPS, here, after, place, seconds, foreign, spot, back } = require('../assets/liquide/hop.js');
+const { STOPS, here, after, place, seconds, foreign, spot, back, hints, hint, used } = require('../assets/liquide/hop.js');
 
 // The page as it is laid out on a window of a given height: scenes are pinned, the others flow.
 function laid(high, flow) {
@@ -104,4 +104,50 @@ test('a phone turned round stays at the same place of the same section', () => {
 
 test('the end of the page stays the end of the page when the phone is turned', () => {
   assert.equal(back(down, spot(up, end(up, 760), 760), 340), end(down, 340));
+});
+
+// The hint beside the arrow, for somebody who scrolls by hand (asked on 2026-12-27).
+const DT = 1 / 60;
+// Scrolls by hand for a while; returns the number of seconds the hint was shown.
+function scroll(h, screens, secondsTaken, busy) {
+  const steps = Math.round(secondsTaken / DT);
+  let shown = 0;
+  for (let i = 0; i < steps; i++) if (hint(h, screens / steps, DT, busy)) shown += DT;
+  return shown;
+}
+
+test('the hint waits until the visitor has scrolled by hand', () => {
+  const h = hints();
+  assert.equal(scroll(h, 0, 30), 0, 'somebody who reads is left alone');
+  assert.equal(scroll(h, 1, 2), 0);
+  assert.ok(scroll(h, .5, 1) > 0);
+});
+
+test('it stays a few seconds, comes back now and then, three times at most', () => {
+  const h = hints();
+  scroll(h, 1.3, 1);
+  const first = scroll(h, 0, 20);
+  assert.ok(first > 3 && first < 6, `${first} s`);
+  assert.equal(scroll(h, 3, 10), 0, 'not again at once');
+  let times = 0, on = false;
+  for (let i = 0; i < 60 * 120; i++) { const now = hint(h, .01, DT); if (now && !on) times++; on = now; }
+  assert.equal(times, 2, 'three in all');
+});
+
+test('it never comes back once the arrow was used', () => {
+  const h = hints();
+  scroll(h, 1.3, 1);
+  used(h);
+  assert.equal(hint(h, 0, DT), false);
+  assert.equal(scroll(h, 40, 60), 0);
+});
+
+test('a jump from the menu is not scrolling, and nothing is said while the visitor is busy', () => {
+  const h = hints();
+  assert.equal(hint(h, 9, DT), false);
+  assert.equal(scroll(h, 0, 5), 0);
+  assert.equal(scroll(h, 3, 5, true), 0);
+  scroll(h, .1, .1);
+  assert.equal(hint(h, 0, DT), true, 'as soon as the visitor is free');
+  assert.equal(hint(h, 0, DT, true), false, 'and it leaves at once when busy again');
 });

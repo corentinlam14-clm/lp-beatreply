@@ -27,5 +27,17 @@
   function end(S, H) { return S.fin.top + S.fin.h - H; }
   function spot(S, y, H) { var id = STOPS[here(S, y, H, end(S, H))][0]; return [id, (y - S[id].top) / travel(S[id], H)]; }
   function back(S, kept, H) { var s = S[kept[0]]; return Math.max(0, Math.min(end(S, H), s.top + travel(s, H) * kept[1])); }
-  return { STOPS: STOPS, here: here, after: after, place: place, seconds: seconds, foreign: foreign, spot: spot, back: back };
+  // The hint beside the arrow, for somebody who scrolls by hand: after so many screens
+  // since the last one, a few seconds at a time, and never again once the arrow was used.
+  var SCREENS = [1.2, 7, 7], STAY = 4.5;
+  function hints() { return { seen: 0, left: 0, screens: 0 }; }
+  function hint(h, moved, dt, busy) {
+    h.left = busy ? 0 : Math.max(0, h.left - dt);
+    // More than a screen at once is a jump from the menu.
+    if (moved < 1) h.screens += moved;
+    if (!busy && !h.left && h.seen < SCREENS.length && h.screens >= SCREENS[h.seen]) { h.seen++; h.left = STAY; h.screens = 0; }
+    return h.left > 0;
+  }
+  function used(h) { h.seen = SCREENS.length; h.left = 0; }
+  return { STOPS: STOPS, here: here, after: after, place: place, seconds: seconds, foreign: foreign, spot: spot, back: back, hints: hints, hint: hint, used: used };
 });

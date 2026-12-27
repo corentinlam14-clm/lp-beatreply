@@ -413,7 +413,7 @@
   }
 
   // The button that goes one section further (its rules are in hop.js).
-  var HOP = window.BeatHop, hop = { el: $('#hop'), name: $('#hop-name b'), box: $('#hop-name'), touch: matchMedia('(pointer: coarse)').matches, open: 0, turn: 0, trip: null, at: -1 };
+  var HOP = window.BeatHop, hop = { el: $('#hop'), name: $('#hop-name b'), box: $('#hop-name'), touch: matchMedia('(pointer: coarse)').matches, wide: 0, turn: 0, trip: null, at: -1, hints: HOP.hints(), was: 0, tip: 0, words: '' }, TIP = 'Défile plus vite avec la flèche';
   function doHop(dt) {
     var max = world.offsetHeight - H, T = hop.trip;
     if (T) {
@@ -423,13 +423,21 @@
     }
     // On the way it keeps the name of the place it is going to.
     var next = hop.trip ? hop.trip.i : HOP.after(HOP.here(S, target, H, max)), name = HOP.STOPS[next][1];
-    if (hop.at !== next) { hop.at = next; hop.name.textContent = name; hop.el.setAttribute('aria-label', next ? 'Section suivante : ' + name : name); hop.el.title = next ? '' : name; }
+    if (hop.at !== next) { hop.at = next; hop.el.setAttribute('aria-label', next ? 'Section suivante : ' + name : name); hop.el.title = next ? '' : name; }
     var k = calm ? 1 : 1 - Math.exp(-dt * 11);
-    hop.open += ((next && (hop.el._over || hop.el.matches(':focus-visible')) ? 1 : 0) - hop.open) * k; hop.turn += ((next ? 0 : 180) - hop.turn) * k;
-    if (!pocket) hop.box.style.width = (hop.name.offsetWidth * hop.open).toFixed(1) + 'px';
+    // The hint: the arrow lights up and says what it is for. On a phone it takes the logo's place.
+    var near = hop.el._over || hop.el.matches(':focus-visible'), moved = Math.abs(target - hop.was) / H; hop.was = target;
+    var tip = HOP.hint(hop.hints, moved, dt, !!hop.trip || !next || near || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName));
+    var lit = hop.tip; hop.tip += ((tip ? 1 : 0) - hop.tip) * (calm ? 1 : 1 - Math.exp(-dt * 8)); if (!tip && hop.tip < .004) hop.tip = 0;
+    if (hop.tip || lit) { [nav, hop.el].forEach(function (el) { el.style.setProperty('--tip', hop.tip.toFixed(3)); }); hop.el.style.setProperty('--wave', calm ? 0 : (now * .75 % 1).toFixed(3)); hop.el._glow = hop.tip * .5; }
+    var words = !near && (tip || hop.words === TIP && hop.wide > 1) ? TIP : name;
+    if (hop.words !== words) { hop.words = words; hop.name.textContent = words; }
+    if (!pocket) { hop.wide += ((tip || next && near ? hop.name.offsetWidth : 0) - hop.wide) * k; hop.box.style.width = hop.wide.toFixed(1) + 'px'; }
+    hop.turn += ((next ? 0 : 180) - hop.turn) * k;
     hop.el.style.setProperty('--turn', hop.turn.toFixed(1) + 'deg'); hop.el.style.setProperty('--done', clamp(y / max, 0, 1).toFixed(4));
   }
   hop.el.addEventListener('click', function () {
+    HOP.used(hop.hints);
     var max = world.offsetHeight - H, i = HOP.after(hop.trip ? hop.trip.i : HOP.here(S, target, H, max)), to = HOP.place(i, S, H, max);
     if (calm) { go(to); target = to; return; }
     hop.trip = { i: i, from: target, t: 0, d: HOP.seconds(i, Math.abs(to - target) / H) };

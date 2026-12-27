@@ -191,7 +191,7 @@ footer{position:absolute;left:32px;right:32px;bottom:22px;display:flex;justify-c
 
 /* One press, one section further. Its name opens under the mouse. */
 #hop{padding:0;position:fixed;z-index:5;right:18px;bottom:20px;height:54px;display:flex;align-items:center;border-radius:27px;font-size:15.5px;letter-spacing:-.01em;touch-action:manipulation}
-#hop-name{overflow:hidden;white-space:nowrap;width:0}#hop-name b{display:inline-block;font-weight:400;padding-left:22px}
+#hop-name{overflow:hidden;white-space:nowrap;width:0}#hop-name b{display:inline-block;font-weight:400;padding:0 8px 0 22px}
 #hop svg{flex:none;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #hop path{stroke:var(--copper);stroke-width:2.4;transform-origin:50% 50%;transform:rotate(var(--turn,0deg))}
 #hop circle{stroke:rgba(255,236,218,.16)}#hop .done{stroke:var(--copper);stroke-dasharray:var(--done,0) 2;transform:rotate(-90deg);transform-origin:50% 50%}
@@ -276,3 +276,13 @@ footer{position:absolute;left:32px;right:32px;bottom:22px;display:flex;justify-c
 }
 /* The keyboard of some phones leaves only this much: the field comes first. */
 @media(min-width:560px) and (max-height:240px){.why,.play .lead{display:none}}
+
+/* The hint beside the arrow: app.js drives --tip (0 to 1) and --wave (a ring going out). */
+#hop svg{overflow:visible}#hop .halo{stroke:var(--copper);transform-origin:50% 50%;transform:scale(calc(1 + var(--wave,0)*.4));opacity:calc(var(--tip,0)*(1 - var(--wave,0)))}#hop-tip{display:none}
+@media(max-width:820px) and (min-height:500.02px),(max-width:559.98px),(min-width:560px) and (max-height:500px){
+  #hop{position:relative;right:auto;bottom:auto}
+  #hop-tip{display:block;position:absolute;right:calc(100% + 8px);top:50%;font-size:15px;white-space:nowrap;color:var(--copper);opacity:var(--tip,0);transform:translate(calc((1 - var(--tip,0))*14px),-50%);pointer-events:none}
+}
+/* Held up, the bar has no room for both: the words take the logo's place. */
+@media(max-width:820px) and (min-height:500.02px),(max-width:559.98px){.logo{opacity:calc(1 - var(--tip,0))}}
+@media(max-width:379px){#hop-tip{font-size:14px;right:calc(100% + 5px)}}
