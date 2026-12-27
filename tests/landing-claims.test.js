@@ -80,3 +80,24 @@ test('demo: one prod comes with its own link, the whole catalogue with the shop 
   assert.deepEqual(shown('reel'), ['beatstars.com/ton-nom/velvet-night']);
   for (const id of ['lien', 'catalogue']) assert.deepEqual(shown(id), ['beatstars.com/ton-nom'], id);
 });
+
+// The legal texts say what the app does (checked against the code on 2026-12-27).
+// The dashboard shows the same ones: change and publish both together.
+const legal = (page) => fs.readFileSync(path.join(__dirname, '..', page), 'utf8').replace(/<[^>]+>/g, '').replaceAll('&nbsp;', ' ');
+test('the legal notice gives the business register and what the service does', () => {
+  const text = legal('mentions-legales.html');
+  assert.ok(text.includes('Immatriculation : Registre national des entreprises (RNE), numéro 102 683 877'));
+  assert.ok(text.includes("BeatReply n'encaisse aucun paiement et n'est pas partie aux ventes"));
+});
+test('the terms say when the assistant comes back, and that it stays polite', () => {
+  const text = legal('cgu.html');
+  assert.ok(text.includes('la conversation se rouvre et l\'assistant lui répond'));
+  assert.ok(text.includes("L'assistant reste poli, quel que soit le ton choisi."));
+  assert.ok(text.includes("si une personne ne répond plus, l'assistant ne lui réécrit pas de lui-même"));
+});
+test('privacy and deletion cover the politeness check, the browser and the opinions', () => {
+  const text = legal('politique-de-confidentialite.html');
+  assert.ok(text.includes('vérifie que la réponse reste polie avant son envoi'));
+  assert.ok(text.includes('si tu masques la fiche du contact'));
+  assert.ok(legal('suppression-donnees.html').includes("carnet d'adresses et avis envoyés"));
+});
