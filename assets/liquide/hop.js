@@ -15,8 +15,9 @@
   }
   function after(i) { return (i + 1) % STOPS.length; }
   function place(i, S, H, max) { var s = S[STOPS[i][0]]; return Math.min(s.pin ? s.top + (s.h - H) * STOPS[i][2] : s.top, max); }
-  // From the number of screens to cross. The way back up is a quick rewind.
-  function seconds(i, screens) { return i ? Math.max(1.1, Math.min(2.9, .7 + screens * .5)) : 2.6; }
+  // From the number of screens to cross: time to see what goes by (Lucas, 2026-12-28).
+  // The way back up is a quick rewind.
+  function seconds(i, screens) { return i ? Math.max(1.6, Math.min(4.4, 1 + screens * .75)) : 3.4; }
   // Did somebody else move the page, with the scrollbar for example? A phone has no
   // scrollbar, and Safari there may report a position some pixels off: never stop for it.
   function foreign(at, expected, touch) { return !touch && Math.abs(at - expected) > 24; }

@@ -59,11 +59,13 @@ test('it never goes past the end of the page, and it stops where the section is 
   for (const id of ['demo', 'assistant', 'depart']) assert.ok(STOPS.find((s) => s[0] === id)[2] >= 0.9);
 });
 
-test('a trip lasts between one and three seconds, longer when it is further', () => {
-  assert.equal(seconds(1, 0), 1.1);
-  assert.equal(seconds(1, 40), 2.9);
+// Lucas, 2026-12-28: the sections went by too fast. Never a whole screen in less than a second.
+test('a trip leaves time to see where it goes, longer when it is further, never endless', () => {
+  assert.equal(seconds(1, 0), 1.6);
+  assert.equal(seconds(1, 40), 4.4);
+  for (let screens = 1; screens <= 4.4; screens += .1) assert.ok(screens / seconds(1, screens) <= 1.03, String(screens));
   assert.ok(seconds(1, 2) < seconds(1, 3));
-  assert.ok(seconds(0, 23) < 3);
+  assert.ok(seconds(0, 23) < 4);
 });
 
 test('the visitor who drags the scrollbar takes over; a phone that reports a shifted position does not stop the trip', () => {

@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="Tu crées tes prods. Tu postes. BeatReply prend le relais dans tes DM Instagram : il répond, qualifie et oriente tes clients vers ton catalogue, 24h/24, 7j/7.">
 <meta name="theme-color" content="#0b0a09">
 <link rel="preconnect" href="https://app.beatreply.com">
-<link rel="stylesheet" href="assets/liquide/style.css?v=6">
+<link rel="stylesheet" href="assets/liquide/style.css?v=7">
 <noscript><style>#stage{position:static;overflow:visible}.scene,.pin{height:auto!important}.pin{padding-block:80px!important}.mark,#traveler{display:none}.answers p,.details p,.day{grid-area:auto!important}footer{position:static!important}</style></noscript>
 <script src="assets/js/site-relay.js?v=1"></script>
 </head>
@@ -130,8 +130,8 @@
     <button type="button" class="tone" data-g data-r="22" data-dense=".8" data-tone="0">Familier</button><button type="button" class="tone" data-g data-r="22" data-dense=".8" data-tone="1">Naturel</button><button type="button" class="tone" data-g data-r="22" data-dense=".8" data-tone="2">Professionnel</button>
   </div>
   <div class="tune" data-g data-r="28" data-dense=".75">
-    <label for="t-emoji"><span>Emojis</span><b id="t-emoji-v">Aucun</b></label><input type="range" id="t-emoji" min="0" max="2" step="1" value="0">
-    <label for="t-length"><span>Longueur<i> des réponses</i></span><b id="t-length-v">Équilibrées</b></label><input type="range" id="t-length" min="0" max="2" step="1" value="1">
+    <p><span id="t-emoji-n">Emojis</span><b id="t-emoji-v" aria-hidden="true">Aucun</b></p><div class="trio" id="t-emoji" role="radiogroup" aria-labelledby="t-emoji-n"><label><input type="radio" name="t-emoji" value="0" checked><i></i><span>Aucun</span></label><label><input type="radio" name="t-emoji" value="1"><i></i><span>Modéré</span></label><label><input type="radio" name="t-emoji" value="2"><i></i><span>Fréquent</span></label></div>
+    <p><span id="t-length-n">Longueur<small> des réponses</small></span><b id="t-length-v" aria-hidden="true">Équilibrées</b></p><div class="trio" id="t-length" role="radiogroup" aria-labelledby="t-length-n"><label><input type="radio" name="t-length" value="0"><i></i><span>Courtes</span></label><label><input type="radio" name="t-length" value="1" checked><i></i><span>Équilibrées</span></label><label><input type="radio" name="t-length" value="2"><i></i><span>Détaillées</span></label></div>
   </div>
   <div class="voice">
     <h2><span class="l" data-veil>Un assistant.</span><span class="l cu" data-veil>Ta façon de parler.</span></h2>
@@ -246,8 +246,8 @@
 <script src="assets/liquide/beat-env.js?v=1"></script>
 <script src="assets/liquide/scene.js?v=1"></script>
 <script src="assets/liquide/talk.js?v=2"></script>
-<script src="assets/liquide/tune.js?v=4"></script>
-<script src="assets/liquide/hop.js?v=3"></script>
+<script src="assets/liquide/tune.js?v=5"></script>
+<script src="assets/liquide/hop.js?v=4"></script>
 <script src="assets/liquide/app.js?v=5"></script>
 </body>
 </html>
