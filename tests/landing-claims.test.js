@@ -99,5 +99,5 @@ test('privacy and deletion cover the politeness check, the browser and the opini
   const text = legal('politique-de-confidentialite.html');
   assert.ok(text.includes('vérifie que la réponse reste polie avant son envoi'));
   assert.ok(text.includes('si tu masques la fiche du contact'));
-  assert.ok(legal('suppression-donnees.html').includes("carnet d'adresses et avis envoyés"));
+  assert.ok(legal('suppression-donnees.html').includes("carnet d'adresses, liste de proches et avis envoyés"));
 });
