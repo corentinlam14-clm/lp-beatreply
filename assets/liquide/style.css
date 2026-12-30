@@ -1,6 +1,6 @@
 :root{--bg:#0b0a09;--text:#f6eee7;--soft:#cdbfb2;--copper:#f5b986;--vh:1vh}
 *{box-sizing:border-box;margin:0}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
+html{background:var(--bg);-webkit-text-size-adjust:100%;overflow-y:scroll}
 body{color:var(--text);font:17px/1.5 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a,button,summary{-webkit-tap-highlight-color:transparent}

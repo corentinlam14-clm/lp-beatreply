@@ -57,11 +57,17 @@
 
   // The height that stays visible whether the address bar is there or not.
   var steady = document.createElement('i'); steady.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden'; document.body.appendChild(steady);
+  // Windows gives the scrollbar its own strip: the page and the glass are drawn beside
+  // it, while innerWidth counts it. Forgetting it moved the glass off its text (seen
+  // 30 Dec 2026). Nothing on a Mac or a phone, where it floats over the page.
+  var gauge = document.createElement('i'); gauge.style.cssText = 'position:fixed;top:0;left:0;width:60px;height:60px;overflow:scroll;visibility:hidden;pointer-events:none'; document.body.appendChild(gauge);
+  function pageWidth() { return innerWidth - (gauge.offsetWidth - gauge.clientWidth); }
   // The place to come back to while a phone is being turned round.
   var kept = null, settle = 0;
   function layout(force) {
     // Not LYING.matches: Safari announces the new size before it applies the new rules.
-    var nw = innerWidth, nh = innerHeight, lying = nw >= 560 && nh <= 500, hand = lying || nw <= 820, at = null;
+    // The arrangement follows innerWidth, like the rules of the style sheet.
+    var nw = pageWidth(), nh = innerHeight, lying = innerWidth >= 560 && nh <= 500, hand = lying || innerWidth <= 820, at = null;
     if (hand) nh = Math.min(nh, steady.offsetHeight || nh);
     // The messages to send float beside the phone, or wait inside it on a phone.
     var home = hand ? talk.box : $('.play');
@@ -504,7 +510,7 @@
   // A phone being turned changes size in several steps, and the browser moves the page
   // meanwhile: come back to the same place at each step, and once more when it is over.
   addEventListener('resize', function () {
-    if (pocket && innerWidth !== W) { kept = kept || HOP.spot(S, target, H); clearTimeout(settle); settle = setTimeout(function () { if (kept) layout(true); kept = null; }, 400); }
+    if (pocket && pageWidth() !== W) { kept = kept || HOP.spot(S, target, H); clearTimeout(settle); settle = setTimeout(function () { if (kept) layout(true); kept = null; }, 400); }
     layout();
   });
   if (LYING.addEventListener) LYING.addEventListener('change', function () { layout(true); });
