@@ -32,3 +32,11 @@ test('the page keeps clear of the notch on both sides', () => {
   assert.match(block, /env\(safe-area-inset-left/);
   assert.match(block, /env\(safe-area-inset-right/);
 });
+
+// Seen on Windows, 30 Dec 2026: the scrollbar has its own strip there, innerWidth
+// counts it, and the glass was drawn 15 pixels off its text.
+test('the glass is drawn on the width beside the scrollbar, whatever the machine', () => {
+  assert.match(app, /function pageWidth\(\) \{ return innerWidth - \(gauge\.offsetWidth - gauge\.clientWidth\); \}/);
+  assert.match(app, /var nw = pageWidth\(\)/);
+  assert.match(css, /html\{[^}]*overflow-y:scroll/);
+});
